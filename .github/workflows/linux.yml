@@ -222,7 +222,7 @@ jobs:
           -D CMAKE_C_EXTENSIONS=${{matrix.EXT}} \
           -D CMAKE_PREFIX_PATH=$GITHUB_WORKSPACE/install \
           -B$GITHUB_WORKSPACE/build/downstream/bare \
-          -H$GITHUB_WORKSPACE/test/pkgconfig/bare ;
+          -H$GITHUB_WORKSPACE/tests/pkgconfig/bare ;
         if [[ "${{matrix.GEN}}" == "Unix Makefiles" ]]; then \
           $CMAKE_EXE --build $GITHUB_WORKSPACE/build/downstream/bare -- -j`nproc`; \
           cd $GITHUB_WORKSPACE/build/downstream/bare ;
@@ -248,7 +248,7 @@ jobs:
           -D CMAKE_C_EXTENSIONS=${{matrix.EXT}} \
           -D CMAKE_PREFIX_PATH=$GITHUB_WORKSPACE/install \
           -B$GITHUB_WORKSPACE/build/downstream/sdk \
-          -H$GITHUB_WORKSPACE/test/pkgconfig/sdk ;
+          -H$GITHUB_WORKSPACE/tests/pkgconfig/sdk ;
         if [[ "${{matrix.GEN}}" == "Unix Makefiles" ]]; then \
           $CMAKE_EXE --build $GITHUB_WORKSPACE/build/downstream/sdk -- -j`nproc`; \
           cd $GITHUB_WORKSPACE/build/downstream/sdk ;
@@ -276,7 +276,7 @@ jobs:
           -D CMAKE_C_STANDARD=${{matrix.STD}} \
           -D CMAKE_C_EXTENSIONS=${{matrix.EXT}} \
           -B$GITHUB_WORKSPACE/build/downstream/pkgconfig \
-          -H$GITHUB_WORKSPACE/test/pkgconfig/pkgconfig ;
+          -H$GITHUB_WORKSPACE/tests/pkgconfig/pkgconfig ;
         if [[ "${{matrix.GEN}}" == "Unix Makefiles" ]]; then \
           $CMAKE_EXE --build $GITHUB_WORKSPACE/build/downstream/pkgconfig -- -j`nproc`; \
           cd $GITHUB_WORKSPACE/build/downstream/pkgconfig ;
