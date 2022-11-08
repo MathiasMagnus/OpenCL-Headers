@@ -22,3 +22,10 @@ target_compile_definitions(${PROJECT_NAME}
   PRIVATE
     CL_TARGET_OPENCL_VERSION=120
 )
+
+include(CTest)
+
+add_test(
+  NAME ${PROJECT_NAME}
+  COMMAND ${PROJECT_NAME}
+)
