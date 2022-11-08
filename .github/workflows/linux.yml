@@ -201,7 +201,7 @@ jobs:
           $CTEST_EXE --output-on-failure -C Release --parallel `nproc`;
         fi;
 
-    - name: Test install
+    - name: Install
       shell: bash
       run: if [[ "${{matrix.GEN}}" == "Unix Makefiles" ]];
         then
@@ -210,6 +210,6 @@ jobs:
           $CMAKE_EXE --build $GITHUB_WORKSPACE/build --target install --config Release -- -j`nproc`;
         fi;
 
-    - name: Test pkg-config
+    - name: Test pkg-config --cflags
       shell: bash
       run: PKG_CONFIG_PATH="$GITHUB_WORKSPACE/install/lib/pkgconfig" pkg-config OpenCL-Headers --cflags | grep -q "\-I$GITHUB_WORKSPACE/install/include"
