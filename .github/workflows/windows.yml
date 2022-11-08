@@ -30,7 +30,7 @@ jobs:
     - name: Cache Ninja install
       if: matrix.GEN == 'Ninja Multi-Config'
       id: ninja-install
-      uses: actions/cache@v2
+      uses: actions/cache@v3
       with:
         path: |
           C:\Tools\Ninja
