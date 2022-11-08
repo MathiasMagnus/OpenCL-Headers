@@ -160,6 +160,7 @@ jobs:
           -D BUILD_TESTING=ON `
           -D CMAKE_C_FLAGS="${C_FLAGS}" `
           -D CMAKE_C_EXTENSIONS='${{matrix.EXT}}' `
+          -D CMAKE_PREFIX_PATH="${env:GITHUB_WORKSPACE}\install" `
           -S "${env:GITHUB_WORKSPACE}\tests\pkgconfig\bare" `
           -B "${env:GITHUB_WORKSPACE}\build\downstream\bare"
         if ($LASTEXITCODE -ne 0) { throw "Configuring OpenCL-Headers standalone consumption test failed." }
@@ -185,7 +186,7 @@ jobs:
         New-Item -Type Directory -Path ${env:GITHUB_WORKSPACE}\install\share\cmake\OpenCL
         New-Item -Type File -Path ${env:GITHUB_WORKSPACE}\install\share\cmake\OpenCL\OpenCLConfig.cmake -Value 'include("${CMAKE_CURRENT_LIST_DIR}/../OpenCLHeaders/OpenCLHeadersTargets.cmake")'
 
-    - name: "Consume (standalone): Configure/Build/Test"
+    - name: "Consume (SDK): Configure/Build/Test"
       shell: pwsh
       run: |
         if ('${{matrix.GEN}}' -eq 'Ninja Multi-Config') { `
@@ -220,6 +221,7 @@ jobs:
           -D BUILD_TESTING=ON `
           -D CMAKE_C_FLAGS="${C_FLAGS}" `
           -D CMAKE_C_EXTENSIONS='${{matrix.EXT}}' `
+          -D CMAKE_PREFIX_PATH="${env:GITHUB_WORKSPACE}\install" `
           -S "${env:GITHUB_WORKSPACE}\tests\pkgconfig\sdk" `
           -B "${env:GITHUB_WORKSPACE}\build\downstream\sdk"
         if ($LASTEXITCODE -ne 0) { throw "Configuring OpenCL-Headers standalone consumption test failed." }
