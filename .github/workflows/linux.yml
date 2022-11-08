@@ -263,3 +263,27 @@ jobs:
     - name: Test pkg-config --cflags
       shell: bash
       run: PKG_CONFIG_PATH="$GITHUB_WORKSPACE/install/lib/pkgconfig" pkg-config OpenCL-Headers --cflags | grep -q "\-I$GITHUB_WORKSPACE/install/include"
+
+    - name: "Consume (pkg-config): Configure/Build/Test"
+      shell: bash
+      run: |
+        PKG_CONFIG_PATH="$GITHUB_WORKSPACE/install/lib/pkgconfig" \
+        $CMAKE_EXE \
+          -G "${{matrix.GEN}}" \
+          `if [[ "${{matrix.GEN}}" == "Unix Makefiles" ]]; then echo -D CMAKE_BUILD_TYPE=${{matrix.CONFIG}}; fi;` \
+          -D CMAKE_C_COMPILER=${{matrix.COMPILER}} \
+          -D CMAKE_C_FLAGS="-Wall -Wextra -pedantic -m${{matrix.BIN}}" \
+          -D CMAKE_C_STANDARD=${{matrix.STD}} \
+          -D CMAKE_C_EXTENSIONS=${{matrix.EXT}} \
+          -B$GITHUB_WORKSPACE/build/downstream/pkgconfig \
+          -H$GITHUB_WORKSPACE/test/pkgconfig/pkgconfig ;
+        if [[ "${{matrix.GEN}}" == "Unix Makefiles" ]]; then \
+          $CMAKE_EXE --build $GITHUB_WORKSPACE/build/downstream/pkgconfig -- -j`nproc`; \
+          cd $GITHUB_WORKSPACE/build/downstream/pkgconfig ;
+          $CTEST_EXE --output-on-failure --parallel `nproc`; \
+        else \
+          for CONFIG in Debug Release; do \
+            $CMAKE_EXE --build    $GITHUB_WORKSPACE/build/downstream/pkgconfig --config       $CONFIG --parallel `nproc`; \
+            $CTEST_EXE --test-dir $GITHUB_WORKSPACE/build/downstream/pkgconfig --build-config $CONFIG --parallel `nproc` --output-on-failure --no-tests=error ; \
+          done; \
+        fi;
