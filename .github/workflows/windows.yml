@@ -47,7 +47,7 @@ jobs:
     - name: Configure
       shell: pwsh
       run: |
-        if ('${{matrix.GEN}}' == 'Ninja Multi-Config') { `
+        if ('${{matrix.GEN}}' -eq 'Ninja Multi-Config') { `
           $VER = switch ('${{matrix.VER}}') { `
             'v141' {'14.1'} `
             'v142' {'14.2'} `
@@ -58,7 +58,7 @@ jobs:
             '-D',"CMAKE_MAKE_PROGRAM=`"${env:NINJA_ROOT}\ninja.exe`"", `
             '-D',"CMAKE_EXE_LINKER_FLAGS=`"/INCREMENTAL`""
         }
-        if ('${{matrix.GEN}}' == 'Visual Studio 17 2022') { `
+        if ('${{matrix.GEN}}' -eq 'Visual Studio 17 2022') { `
           $BIN = if('${{matrix.BIN}}' -eq 'x86') {'Win32'} else {'x64'}
           $MSBUILD_SPECIFIC_ARGS = `
             '-A',$BIN, `
@@ -78,7 +78,7 @@ jobs:
     - name: Build
       shell: pwsh
       run: |
-        if ('${{matrix.GEN}}' == 'Ninja Multi-Config') { `
+        if ('${{matrix.GEN}}' -eq 'Ninja Multi-Config') { `
           $VER = switch ('${{matrix.VER}}') { `
             'v141' {'14.1'} `
             'v142' {'14.2'} `
@@ -89,7 +89,7 @@ jobs:
           $NINJA_SPECIFIC_ARGS = `
             '-j',"${env:NUMBER_OF_PROCESSORS}"
         }
-        if ('${{matrix.GEN}}' == 'Visual Studio 17 2022') { `
+        if ('${{matrix.GEN}}' -eq 'Visual Studio 17 2022') { `
           $MSBUILD_SPECIFIC_ARGS = `
             '/verbosity:minimal', `
             '/maxCpuCount', `
@@ -128,7 +128,7 @@ jobs:
     - name: "Consume (standalone): Configure/Build/Test"
       shell: pwsh
       run: |
-        if ('${{matrix.GEN}}' == 'Ninja Multi-Config') { `
+        if ('${{matrix.GEN}}' -eq 'Ninja Multi-Config') { `
           $VER = switch ('${{matrix.VER}}') { `
             'v141' {'14.1'} `
             'v142' {'14.2'} `
@@ -142,7 +142,7 @@ jobs:
           $NINJA_SPECIFIC_BUILD_ARGS = `
             '-j',"${env:NUMBER_OF_PROCESSORS}"
         }
-        if ('${{matrix.GEN}}' == 'Visual Studio 17 2022') { `
+        if ('${{matrix.GEN}}' -eq 'Visual Studio 17 2022') { `
           $BIN = if('${{matrix.BIN}}' -eq 'x86') {'Win32'} else {'x64'}
           $MSBUILD_SPECIFIC_CONFIG_ARGS = `
             '-A',$BIN, `
@@ -188,7 +188,7 @@ jobs:
     - name: "Consume (standalone): Configure/Build/Test"
       shell: pwsh
       run: |
-        if ('${{matrix.GEN}}' == 'Ninja Multi-Config') { `
+        if ('${{matrix.GEN}}' -eq 'Ninja Multi-Config') { `
           $VER = switch ('${{matrix.VER}}') { `
             'v141' {'14.1'} `
             'v142' {'14.2'} `
@@ -202,7 +202,7 @@ jobs:
           $NINJA_SPECIFIC_BUILD_ARGS = `
             '-j',"${env:NUMBER_OF_PROCESSORS}"
         }
-        if ('${{matrix.GEN}}' == 'Visual Studio 17 2022') { `
+        if ('${{matrix.GEN}}' -eq 'Visual Studio 17 2022') { `
           $BIN = if('${{matrix.BIN}}' -eq 'x86') {'Win32'} else {'x64'}
           $MSBUILD_SPECIFIC_CONFIG_ARGS = `
             '-A',$BIN, `
