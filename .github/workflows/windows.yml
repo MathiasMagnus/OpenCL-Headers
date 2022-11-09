@@ -72,6 +72,7 @@ jobs:
           -D BUILD_TESTING=ON `
           -D CMAKE_C_FLAGS="${C_FLAGS}" `
           -D CMAKE_C_EXTENSIONS='${{matrix.EXT}}' `
+          -D CMAKE_INSTALL_PREFIX="${env:GITHUB_WORKSPACE}\install" `
           -S "${env:GITHUB_WORKSPACE}" `
           -B "${env:GITHUB_WORKSPACE}\build"
 
