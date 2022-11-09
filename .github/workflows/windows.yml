@@ -245,10 +245,10 @@ jobs:
     - name: "Consume (pkg-config): CLI invocation"
       shell: pwsh
       run: |
+        gcm pkg-config
         & cpan PkgConfig
-        $env:PKG_CONFIG_PATH = "D:/a/OpenCL-Headers/OpenCL-Headers/install/lib/pkgconfig"
-        & pkg-config OpenCL-Headers --cflags
-        if (-not (& pkg-config OpenCL-Headers --cflags | sls "-ID:/a/OpenCL-Headers/OpenCL-Headers/install/include")) { throw "Testing pkg-config invocation failed. pkg-config returned $(& pkg-config OpenCL-Headers --cflags)" }
+        $env:PKG_CONFIG_PATH = ("${env:GITHUB_WORKSPACE}\install\lib\pkgconfig" -replace '\\','/')
+        if (-not (& pkg-config OpenCL-Headers --cflags | sls $("-I${env:GITHUB_WORKSPACE}\install\include" -replace '\\','/'))) { throw "Testing pkg-config invocation failed. pkg-config returned $(& pkg-config OpenCL-Headers --cflags)" }
 
     - name: "Consume (pkg-config): Configure/Build/Test"
       shell: bash
