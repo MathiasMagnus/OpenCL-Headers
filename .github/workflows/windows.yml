@@ -251,7 +251,7 @@ jobs:
         if (-not (& pkg-config OpenCL-Headers --cflags | sls $("-I${env:GITHUB_WORKSPACE}\install\include" -replace '\\','/'))) { throw "Testing pkg-config invocation failed. pkg-config returned $(& pkg-config OpenCL-Headers --cflags)" }
 
     - name: "Consume (pkg-config): Configure/Build/Test"
-      shell: bash
+      shell: pwsh
       run: |
         if ('${{matrix.GEN}}' -eq 'Ninja Multi-Config') { `
           $VER = switch ('${{matrix.VER}}') { `
@@ -289,22 +289,21 @@ jobs:
           -D CMAKE_PREFIX_PATH="${env:GITHUB_WORKSPACE}\install" `
           -S "${env:GITHUB_WORKSPACE}\tests\pkgconfig\pkgconfig" `
           -B "${env:GITHUB_WORKSPACE}\build\downstream\pkgconfig"
-        if ($LASTEXITCODE -ne 0) { throw "Configuring OpenCL-Headers pkg-config consumption test failed." }
-        
-#        foreach ($Config in 'Release','Debug') { `
-#          & cmake `
-#            --build "${env:GITHUB_WORKSPACE}\build\downstream\pkgconfig" `
-#            --config ${Config} `
-#            -- `
-#            $NINJA_SPECIFIC_BUILD_ARGS `
-#            $MSBUILD_SPECIFIC_BUILD_ARGS
-#          if ($LASTEXITCODE -ne 0) { throw "Building OpenCL-Headers pkg-config consumption test in ${Config} failed." }
-#          & ctest `
-#            --test-dir "${env:GITHUB_WORKSPACE}\build\downstream\pkgconfig" `
-#            --build-config ${Config} `
-#            --output-on-failure `
-#            --parallel ${env:NUMBER_OF_PROCESSORS}
-#          if ($LASTEXITCODE -ne 0) { throw "Testing OpenCL-Headers pkg-config consumption test in ${Config} failed." }
-#        }
+        if ($LASTEXITCODE -ne 0) { throw "Configuring OpenCL-Headers pkg-config consumption test failed." }        
+        foreach ($Config in 'Release','Debug') { `
+          & cmake `
+            --build "${env:GITHUB_WORKSPACE}\build\downstream\pkgconfig" `
+            --config ${Config} `
+            -- `
+            $NINJA_SPECIFIC_BUILD_ARGS `
+            $MSBUILD_SPECIFIC_BUILD_ARGS
+          if ($LASTEXITCODE -ne 0) { throw "Building OpenCL-Headers pkg-config consumption test in ${Config} failed." }
+          & ctest `
+            --test-dir "${env:GITHUB_WORKSPACE}\build\downstream\pkgconfig" `
+            --build-config ${Config} `
+            --output-on-failure `
+            --parallel ${env:NUMBER_OF_PROCESSORS}
+          if ($LASTEXITCODE -ne 0) { throw "Testing OpenCL-Headers pkg-config consumption test in ${Config} failed." }
+        }
 
     
