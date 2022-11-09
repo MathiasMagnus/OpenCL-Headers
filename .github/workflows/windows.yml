@@ -245,8 +245,8 @@ jobs:
       shell: pwsh
       run: |
         & ppm install PkgConfig
-        $env:PKG_CONFIG_PATH = "${env:GITHUB_WORKSPACE}/install/lib/pkgconfig"
-        if (-not (& pkg-config OpenCL-Headers --cflags | sls "-I${env:GITHUB_WORKSPACE}/install/include")) { throw "Testing pkg-config invocation failed." }
+        $env:PKG_CONFIG_PATH = "D:/a/OpenCL-Headers/OpenCL-Headers/install/lib/pkgconfig"
+        if (-not (& pkg-config OpenCL-Headers --cflags | sls "-ID:/a/OpenCL-Headers/OpenCL-Headers/install/include")) { throw "Testing pkg-config invocation failed." }
 
     - name: "Consume (pkg-config): Configure/Build/Test"
       shell: bash
