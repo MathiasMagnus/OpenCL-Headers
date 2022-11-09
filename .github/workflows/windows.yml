@@ -246,7 +246,7 @@ jobs:
       run: |
         & cpan PkgConfig
         $env:PKG_CONFIG_PATH = "D:/a/OpenCL-Headers/OpenCL-Headers/install/lib/pkgconfig"
-        if (-not (& pkg-config OpenCL-Headers --cflags | sls "-ID:/a/OpenCL-Headers/OpenCL-Headers/install/include")) { throw "Testing pkg-config invocation failed." }
+        if (-not (& pkg-config OpenCL-Headers --cflags | sls "-ID:/a/OpenCL-Headers/OpenCL-Headers/install/include")) { throw "Testing pkg-config invocation failed. pkg-config returned $(& pkg-config OpenCL-Headers --cflags)" }
 
     - name: "Consume (pkg-config): Configure/Build/Test"
       shell: bash
