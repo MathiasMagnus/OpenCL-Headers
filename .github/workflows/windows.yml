@@ -7,11 +7,11 @@ jobs:
     runs-on: windows-latest
     strategy:
       matrix:
-        VER: [v142, v143]
-        EXT: [ON, OFF]
-        GEN: [Visual Studio 17 2022]
-        BIN: [x64, x86]
-        STD: [99, 11, 17]
+        #VER: [v142, v143]
+        #EXT: [ON, OFF]
+        #GEN: [Visual Studio 17 2022]
+        #BIN: [x64, x86]
+        #STD: [99, 11, 17]
         include:
           - VER: v141
             EXT: OFF
