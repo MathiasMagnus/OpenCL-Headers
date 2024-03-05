@@ -17,6 +17,14 @@
 #ifndef __CL_PLATFORM_H
 #define __CL_PLATFORM_H
 
+#ifndef EXPORT_CL
+#  ifdef BUILD_CL_MODULE
+#  define EXPORT_CL export
+#  else
+#  define EXPORT_CL
+#  endif
+#endif
+
 #include <CL/cl_version.h>
 
 #ifdef __cplusplus
@@ -142,23 +150,25 @@ extern "C" {
 
 /* intptr_t is used in cl.h and provided by stddef.h in Visual C++, but not in clang */
 /* stdint.h was missing before Visual Studio 2010, include it for later versions and for clang */
-#if defined(__clang__) || _MSC_VER >= 1600
-    #include <stdint.h>
+#ifndef BUILD_CL_MODULE
+    #if defined(__clang__) || _MSC_VER >= 1600
+        #include <stdint.h>
+    #endif
 #endif
 
 /* scalar types  */
-typedef signed   __int8         cl_char;
-typedef unsigned __int8         cl_uchar;
-typedef signed   __int16        cl_short;
-typedef unsigned __int16        cl_ushort;
-typedef signed   __int32        cl_int;
-typedef unsigned __int32        cl_uint;
-typedef signed   __int64        cl_long;
-typedef unsigned __int64        cl_ulong;
+EXPORT_CL typedef signed   __int8         cl_char;
+EXPORT_CL typedef unsigned __int8         cl_uchar;
+EXPORT_CL typedef signed   __int16        cl_short;
+EXPORT_CL typedef unsigned __int16        cl_ushort;
+EXPORT_CL typedef signed   __int32        cl_int;
+EXPORT_CL typedef unsigned __int32        cl_uint;
+EXPORT_CL typedef signed   __int64        cl_long;
+EXPORT_CL typedef unsigned __int64        cl_ulong;
 
-typedef unsigned __int16        cl_half;
-typedef float                   cl_float;
-typedef double                  cl_double;
+EXPORT_CL typedef unsigned __int16        cl_half;
+EXPORT_CL typedef float                   cl_float;
+EXPORT_CL typedef double                  cl_double;
 
 #if defined(__clang__)
 #pragma clang diagnostic pop
@@ -250,21 +260,23 @@ typedef double                  cl_double;
 
 #else
 
-#include <stdint.h>
+#ifndef BUILD_CL_MODULE
+    #include <stdint.h>
+#endif
 
 /* scalar types  */
-typedef int8_t          cl_char;
-typedef uint8_t         cl_uchar;
-typedef int16_t         cl_short;
-typedef uint16_t        cl_ushort;
-typedef int32_t         cl_int;
-typedef uint32_t        cl_uint;
-typedef int64_t         cl_long;
-typedef uint64_t        cl_ulong;
+EXPORT_CL typedef int8_t          cl_char;
+EXPORT_CL typedef uint8_t         cl_uchar;
+EXPORT_CL typedef int16_t         cl_short;
+EXPORT_CL typedef uint16_t        cl_ushort;
+EXPORT_CL typedef int32_t         cl_int;
+EXPORT_CL typedef uint32_t        cl_uint;
+EXPORT_CL typedef int64_t         cl_long;
+EXPORT_CL typedef uint64_t        cl_ulong;
 
-typedef uint16_t        cl_half;
-typedef float           cl_float;
-typedef double          cl_double;
+EXPORT_CL typedef uint16_t        cl_half;
+EXPORT_CL typedef float           cl_float;
+EXPORT_CL typedef double          cl_double;
 
 /* Macro names and corresponding values defined by OpenCL */
 #define CL_CHAR_BIT         8
@@ -359,12 +371,14 @@ typedef double          cl_double;
 
 #endif
 
-#include <stddef.h>
+#ifndef BUILD_CL_MODULE
+    #include <stddef.h>
+#endif
 
 /* Mirror types to GL types. Mirror types allow us to avoid deciding which 87s to load based on whether we are using GL or GLES here. */
-typedef unsigned int cl_GLuint;
-typedef int          cl_GLint;
-typedef unsigned int cl_GLenum;
+EXPORT_CL typedef unsigned int cl_GLuint;
+EXPORT_CL typedef int          cl_GLint;
+EXPORT_CL typedef unsigned int cl_GLenum;
 
 /*
  * Vector types
@@ -385,15 +399,17 @@ typedef unsigned int cl_GLenum;
 /* Define basic vector types */
 #if defined( __VEC__ )
   #if !defined(__clang__)
-     #include <altivec.h>   /* may be omitted depending on compiler. AltiVec spec provides no way to detect whether the header is required. */
+    #ifndef BUILD_CL_MODULE
+      #include <altivec.h>   /* may be omitted depending on compiler. AltiVec spec provides no way to detect whether the header is required. */
+    #endif
   #endif
-   typedef __vector unsigned char     __cl_uchar16;
-   typedef __vector signed char       __cl_char16;
-   typedef __vector unsigned short    __cl_ushort8;
-   typedef __vector signed short      __cl_short8;
-   typedef __vector unsigned int      __cl_uint4;
-   typedef __vector signed int        __cl_int4;
-   typedef __vector float             __cl_float4;
+   EXPORT_CL typedef __vector unsigned char     __cl_uchar16;
+   EXPORT_CL typedef __vector signed char       __cl_char16;
+   EXPORT_CL typedef __vector unsigned short    __cl_ushort8;
+   EXPORT_CL typedef __vector signed short      __cl_short8;
+   EXPORT_CL typedef __vector unsigned int      __cl_uint4;
+   EXPORT_CL typedef __vector signed int        __cl_int4;
+   EXPORT_CL typedef __vector float             __cl_float4;
    #define  __CL_UCHAR16__  1
    #define  __CL_CHAR16__   1
    #define  __CL_USHORT8__  1
@@ -405,44 +421,52 @@ typedef unsigned int cl_GLenum;
 
 #if defined( __SSE__ )
     #if defined( __MINGW64__ )
-        #include <intrin.h>
+        #ifndef BUILD_CL_MODULE
+            #include <intrin.h>
+        #endif
     #else
-        #include <xmmintrin.h>
+        #ifndef BUILD_CL_MODULE
+            #include <xmmintrin.h>
+        #endif
     #endif
     #if defined( __GNUC__ )
-        typedef float __cl_float4   __attribute__((vector_size(16)));
+        EXPORT_CL typedef float __cl_float4   __attribute__((vector_size(16)));
     #else
-        typedef __m128 __cl_float4;
+        EXPORT_CL typedef __m128 __cl_float4;
     #endif
     #define __CL_FLOAT4__   1
 #endif
 
 #if defined( __SSE2__ )
     #if defined( __MINGW64__ )
-        #include <intrin.h>
+        #ifndef BUILD_CL_MODULE
+            #include <intrin.h>
+        #endif
     #else
-        #include <emmintrin.h>
+        #ifndef BUILD_CL_MODULE
+            #include <emmintrin.h>
+        #endif
     #endif
     #if defined( __GNUC__ )
-        typedef cl_uchar    __cl_uchar16    __attribute__((vector_size(16)));
-        typedef cl_char     __cl_char16     __attribute__((vector_size(16)));
-        typedef cl_ushort   __cl_ushort8    __attribute__((vector_size(16)));
-        typedef cl_short    __cl_short8     __attribute__((vector_size(16)));
-        typedef cl_uint     __cl_uint4      __attribute__((vector_size(16)));
-        typedef cl_int      __cl_int4       __attribute__((vector_size(16)));
-        typedef cl_ulong    __cl_ulong2     __attribute__((vector_size(16)));
-        typedef cl_long     __cl_long2      __attribute__((vector_size(16)));
-        typedef cl_double   __cl_double2    __attribute__((vector_size(16)));
+        EXPORT_CL typedef cl_uchar    __cl_uchar16    __attribute__((vector_size(16)));
+        EXPORT_CL typedef cl_char     __cl_char16     __attribute__((vector_size(16)));
+        EXPORT_CL typedef cl_ushort   __cl_ushort8    __attribute__((vector_size(16)));
+        EXPORT_CL typedef cl_short    __cl_short8     __attribute__((vector_size(16)));
+        EXPORT_CL typedef cl_uint     __cl_uint4      __attribute__((vector_size(16)));
+        EXPORT_CL typedef cl_int      __cl_int4       __attribute__((vector_size(16)));
+        EXPORT_CL typedef cl_ulong    __cl_ulong2     __attribute__((vector_size(16)));
+        EXPORT_CL typedef cl_long     __cl_long2      __attribute__((vector_size(16)));
+        EXPORT_CL typedef cl_double   __cl_double2    __attribute__((vector_size(16)));
     #else
-        typedef __m128i __cl_uchar16;
-        typedef __m128i __cl_char16;
-        typedef __m128i __cl_ushort8;
-        typedef __m128i __cl_short8;
-        typedef __m128i __cl_uint4;
-        typedef __m128i __cl_int4;
-        typedef __m128i __cl_ulong2;
-        typedef __m128i __cl_long2;
-        typedef __m128d __cl_double2;
+        EXPORT_CL typedef __m128i __cl_uchar16;
+        EXPORT_CL typedef __m128i __cl_char16;
+        EXPORT_CL typedef __m128i __cl_ushort8;
+        EXPORT_CL typedef __m128i __cl_short8;
+        EXPORT_CL typedef __m128i __cl_uint4;
+        EXPORT_CL typedef __m128i __cl_int4;
+        EXPORT_CL typedef __m128i __cl_ulong2;
+        EXPORT_CL typedef __m128i __cl_long2;
+        EXPORT_CL typedef __m128d __cl_double2;
     #endif
     #define __CL_UCHAR16__  1
     #define __CL_CHAR16__   1
@@ -456,27 +480,29 @@ typedef unsigned int cl_GLenum;
 #endif
 
 #if defined( __MMX__ )
-    #include <mmintrin.h>
+    #ifndef BUILD_CL_MODULE
+        #include <mmintrin.h>
+    #endif
     #if defined( __GNUC__ )
-        typedef cl_uchar    __cl_uchar8     __attribute__((vector_size(8)));
-        typedef cl_char     __cl_char8      __attribute__((vector_size(8)));
-        typedef cl_ushort   __cl_ushort4    __attribute__((vector_size(8)));
-        typedef cl_short    __cl_short4     __attribute__((vector_size(8)));
-        typedef cl_uint     __cl_uint2      __attribute__((vector_size(8)));
-        typedef cl_int      __cl_int2       __attribute__((vector_size(8)));
-        typedef cl_ulong    __cl_ulong1     __attribute__((vector_size(8)));
-        typedef cl_long     __cl_long1      __attribute__((vector_size(8)));
-        typedef cl_float    __cl_float2     __attribute__((vector_size(8)));
+        EXPORT_CL typedef cl_uchar    __cl_uchar8     __attribute__((vector_size(8)));
+        EXPORT_CL typedef cl_char     __cl_char8      __attribute__((vector_size(8)));
+        EXPORT_CL typedef cl_ushort   __cl_ushort4    __attribute__((vector_size(8)));
+        EXPORT_CL typedef cl_short    __cl_short4     __attribute__((vector_size(8)));
+        EXPORT_CL typedef cl_uint     __cl_uint2      __attribute__((vector_size(8)));
+        EXPORT_CL typedef cl_int      __cl_int2       __attribute__((vector_size(8)));
+        EXPORT_CL typedef cl_ulong    __cl_ulong1     __attribute__((vector_size(8)));
+        EXPORT_CL typedef cl_long     __cl_long1      __attribute__((vector_size(8)));
+        EXPORT_CL typedef cl_float    __cl_float2     __attribute__((vector_size(8)));
     #else
-        typedef __m64       __cl_uchar8;
-        typedef __m64       __cl_char8;
-        typedef __m64       __cl_ushort4;
-        typedef __m64       __cl_short4;
-        typedef __m64       __cl_uint2;
-        typedef __m64       __cl_int2;
-        typedef __m64       __cl_ulong1;
-        typedef __m64       __cl_long1;
-        typedef __m64       __cl_float2;
+        EXPORT_CL typedef __m64       __cl_uchar8;
+        EXPORT_CL typedef __m64       __cl_char8;
+        EXPORT_CL typedef __m64       __cl_ushort4;
+        EXPORT_CL typedef __m64       __cl_short4;
+        EXPORT_CL typedef __m64       __cl_uint2;
+        EXPORT_CL typedef __m64       __cl_int2;
+        EXPORT_CL typedef __m64       __cl_ulong1;
+        EXPORT_CL typedef __m64       __cl_long1;
+        EXPORT_CL typedef __m64       __cl_float2;
     #endif
     #define __CL_UCHAR8__   1
     #define __CL_CHAR8__    1
@@ -491,16 +517,20 @@ typedef unsigned int cl_GLenum;
 
 #if defined( __AVX__ )
     #if defined( __MINGW64__ )
-        #include <intrin.h>
+        #ifndef BUILD_CL_MODULE
+            #include <intrin.h>
+        #endif
     #else
-        #include <immintrin.h>
+        #ifndef BUILD_CL_MODULE
+            #include <immintrin.h>
+        #endif
     #endif
     #if defined( __GNUC__ )
-        typedef cl_float    __cl_float8     __attribute__((vector_size(32)));
-        typedef cl_double   __cl_double4    __attribute__((vector_size(32)));
+        EXPORT_CL typedef cl_float    __cl_float8     __attribute__((vector_size(32)));
+        EXPORT_CL typedef cl_double   __cl_double4    __attribute__((vector_size(32)));
     #else
-        typedef __m256      __cl_float8;
-        typedef __m256d     __cl_double4;
+        EXPORT_CL typedef __m256      __cl_float8;
+        EXPORT_CL typedef __m256d     __cl_double4;
     #endif
     #define __CL_FLOAT8__   1
     #define __CL_DOUBLE4__  1
@@ -555,7 +585,7 @@ typedef unsigned int cl_GLenum;
 /* Define cl_vector types */
 
 /* ---- cl_charn ---- */
-typedef union
+EXPORT_CL typedef union
 {
     cl_char  CL_ALIGNED(2) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -568,7 +598,7 @@ typedef union
 #endif
 }cl_char2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_char  CL_ALIGNED(4) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -585,9 +615,9 @@ typedef union
 }cl_char4;
 
 /* cl_char3 is identical in size, alignment and behavior to cl_char4. See section 6.1.5. */
-typedef  cl_char4  cl_char3;
+EXPORT_CL typedef  cl_char4  cl_char3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_char   CL_ALIGNED(8) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -606,7 +636,7 @@ typedef union
 #endif
 }cl_char8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_char  CL_ALIGNED(16) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -630,7 +660,7 @@ typedef union
 
 
 /* ---- cl_ucharn ---- */
-typedef union
+EXPORT_CL typedef union
 {
     cl_uchar  CL_ALIGNED(2) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -643,7 +673,7 @@ typedef union
 #endif
 }cl_uchar2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_uchar  CL_ALIGNED(4) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -660,9 +690,9 @@ typedef union
 }cl_uchar4;
 
 /* cl_uchar3 is identical in size, alignment and behavior to cl_uchar4. See section 6.1.5. */
-typedef  cl_uchar4  cl_uchar3;
+EXPORT_CL typedef  cl_uchar4  cl_uchar3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_uchar   CL_ALIGNED(8) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -681,7 +711,7 @@ typedef union
 #endif
 }cl_uchar8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_uchar  CL_ALIGNED(16) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -705,7 +735,7 @@ typedef union
 
 
 /* ---- cl_shortn ---- */
-typedef union
+EXPORT_CL typedef union
 {
     cl_short  CL_ALIGNED(4) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -718,7 +748,7 @@ typedef union
 #endif
 }cl_short2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_short  CL_ALIGNED(8) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -737,7 +767,7 @@ typedef union
 /* cl_short3 is identical in size, alignment and behavior to cl_short4. See section 6.1.5. */
 typedef  cl_short4  cl_short3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_short   CL_ALIGNED(16) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -756,7 +786,7 @@ typedef union
 #endif
 }cl_short8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_short  CL_ALIGNED(32) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -780,7 +810,7 @@ typedef union
 
 
 /* ---- cl_ushortn ---- */
-typedef union
+EXPORT_CL typedef union
 {
     cl_ushort  CL_ALIGNED(4) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -793,7 +823,7 @@ typedef union
 #endif
 }cl_ushort2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_ushort  CL_ALIGNED(8) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -812,7 +842,7 @@ typedef union
 /* cl_ushort3 is identical in size, alignment and behavior to cl_ushort4. See section 6.1.5. */
 typedef  cl_ushort4  cl_ushort3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_ushort   CL_ALIGNED(16) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -831,7 +861,7 @@ typedef union
 #endif
 }cl_ushort8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_ushort  CL_ALIGNED(32) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -855,7 +885,7 @@ typedef union
 
 
 /* ---- cl_halfn ---- */
-typedef union
+EXPORT_CL typedef union
 {
     cl_half  CL_ALIGNED(4) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -868,7 +898,7 @@ typedef union
 #endif
 }cl_half2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_half  CL_ALIGNED(8) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -887,7 +917,7 @@ typedef union
 /* cl_half3 is identical in size, alignment and behavior to cl_half4. See section 6.1.5. */
 typedef  cl_half4  cl_half3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_half   CL_ALIGNED(16) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -906,7 +936,7 @@ typedef union
 #endif
 }cl_half8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_half  CL_ALIGNED(32) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -929,7 +959,7 @@ typedef union
 }cl_half16;
 
 /* ---- cl_intn ---- */
-typedef union
+EXPORT_CL typedef union
 {
     cl_int  CL_ALIGNED(8) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -942,7 +972,7 @@ typedef union
 #endif
 }cl_int2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_int  CL_ALIGNED(16) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -961,7 +991,7 @@ typedef union
 /* cl_int3 is identical in size, alignment and behavior to cl_int4. See section 6.1.5. */
 typedef  cl_int4  cl_int3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_int   CL_ALIGNED(32) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -980,7 +1010,7 @@ typedef union
 #endif
 }cl_int8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_int  CL_ALIGNED(64) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -1004,7 +1034,7 @@ typedef union
 
 
 /* ---- cl_uintn ---- */
-typedef union
+EXPORT_CL typedef union
 {
     cl_uint  CL_ALIGNED(8) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -1017,7 +1047,7 @@ typedef union
 #endif
 }cl_uint2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_uint  CL_ALIGNED(16) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -1036,7 +1066,7 @@ typedef union
 /* cl_uint3 is identical in size, alignment and behavior to cl_uint4. See section 6.1.5. */
 typedef  cl_uint4  cl_uint3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_uint   CL_ALIGNED(32) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -1055,7 +1085,7 @@ typedef union
 #endif
 }cl_uint8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_uint  CL_ALIGNED(64) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -1078,7 +1108,7 @@ typedef union
 }cl_uint16;
 
 /* ---- cl_longn ---- */
-typedef union
+EXPORT_CL typedef union
 {
     cl_long  CL_ALIGNED(16) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -1091,7 +1121,7 @@ typedef union
 #endif
 }cl_long2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_long  CL_ALIGNED(32) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -1110,7 +1140,7 @@ typedef union
 /* cl_long3 is identical in size, alignment and behavior to cl_long4. See section 6.1.5. */
 typedef  cl_long4  cl_long3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_long   CL_ALIGNED(64) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -1129,7 +1159,7 @@ typedef union
 #endif
 }cl_long8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_long  CL_ALIGNED(128) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -1153,7 +1183,7 @@ typedef union
 
 
 /* ---- cl_ulongn ---- */
-typedef union
+EXPORT_CL typedef union
 {
     cl_ulong  CL_ALIGNED(16) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -1166,7 +1196,7 @@ typedef union
 #endif
 }cl_ulong2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_ulong  CL_ALIGNED(32) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -1185,7 +1215,7 @@ typedef union
 /* cl_ulong3 is identical in size, alignment and behavior to cl_ulong4. See section 6.1.5. */
 typedef  cl_ulong4  cl_ulong3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_ulong   CL_ALIGNED(64) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -1204,7 +1234,7 @@ typedef union
 #endif
 }cl_ulong8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_ulong  CL_ALIGNED(128) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -1229,7 +1259,7 @@ typedef union
 
 /* --- cl_floatn ---- */
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_float  CL_ALIGNED(8) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -1242,7 +1272,7 @@ typedef union
 #endif
 }cl_float2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_float  CL_ALIGNED(16) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -1261,7 +1291,7 @@ typedef union
 /* cl_float3 is identical in size, alignment and behavior to cl_float4. See section 6.1.5. */
 typedef  cl_float4  cl_float3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_float   CL_ALIGNED(32) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -1280,7 +1310,7 @@ typedef union
 #endif
 }cl_float8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_float  CL_ALIGNED(64) s[16];
 #if __CL_HAS_ANON_STRUCT__
@@ -1304,7 +1334,7 @@ typedef union
 
 /* --- cl_doublen ---- */
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_double  CL_ALIGNED(16) s[2];
 #if __CL_HAS_ANON_STRUCT__
@@ -1317,7 +1347,7 @@ typedef union
 #endif
 }cl_double2;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_double  CL_ALIGNED(32) s[4];
 #if __CL_HAS_ANON_STRUCT__
@@ -1336,7 +1366,7 @@ typedef union
 /* cl_double3 is identical in size, alignment and behavior to cl_double4. See section 6.1.5. */
 typedef  cl_double4  cl_double3;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_double   CL_ALIGNED(64) s[8];
 #if __CL_HAS_ANON_STRUCT__
@@ -1355,7 +1385,7 @@ typedef union
 #endif
 }cl_double8;
 
-typedef union
+EXPORT_CL typedef union
 {
     cl_double  CL_ALIGNED(128) s[16];
 #if __CL_HAS_ANON_STRUCT__

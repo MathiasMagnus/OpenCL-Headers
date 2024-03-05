@@ -17,113 +17,123 @@
 #ifndef __OPENCL_CL_H
 #define __OPENCL_CL_H
 
+#ifndef EXPORT_CL
+#  ifdef BUILD_CL_MODULE
+#  define EXPORT_CL export
+#  else
+#  define EXPORT_CL
+#  endif
+#endif
+
 #include <CL/cl_version.h>
 #include <CL/cl_platform.h>
 
 #ifdef __cplusplus
-extern "C" {
+EXPORT CL extern "C" {
 #endif
 
 /******************************************************************************/
 
-typedef struct _cl_platform_id *    cl_platform_id;
-typedef struct _cl_device_id *      cl_device_id;
-typedef struct _cl_context *        cl_context;
-typedef struct _cl_command_queue *  cl_command_queue;
-typedef struct _cl_mem *            cl_mem;
-typedef struct _cl_program *        cl_program;
-typedef struct _cl_kernel *         cl_kernel;
-typedef struct _cl_event *          cl_event;
-typedef struct _cl_sampler *        cl_sampler;
+EXPORT_CL typedef struct _cl_platform_id *    cl_platform_id;
+EXPORT_CL typedef struct _cl_device_id *      cl_device_id;
+EXPORT_CL typedef struct _cl_context *        cl_context;
+EXPORT_CL typedef struct _cl_command_queue *  cl_command_queue;
+EXPORT_CL typedef struct _cl_mem *            cl_mem;
+EXPORT_CL typedef struct _cl_program *        cl_program;
+EXPORT_CL typedef struct _cl_kernel *         cl_kernel;
+EXPORT_CL typedef struct _cl_event *          cl_event;
+EXPORT_CL typedef struct _cl_sampler *        cl_sampler;
 
-typedef cl_uint             cl_bool;                     /* WARNING!  Unlike cl_ types in cl_platform.h, cl_bool is not guaranteed to be the same size as the bool in kernels. */
-typedef cl_ulong            cl_bitfield;
-typedef cl_ulong            cl_properties;
-typedef cl_bitfield         cl_device_type;
-typedef cl_uint             cl_platform_info;
-typedef cl_uint             cl_device_info;
-typedef cl_bitfield         cl_device_fp_config;
-typedef cl_uint             cl_device_mem_cache_type;
-typedef cl_uint             cl_device_local_mem_type;
-typedef cl_bitfield         cl_device_exec_capabilities;
+// WARNING!  Unlike cl_ types in cl_platform.h, cl_bool is not guaranteed
+// to be the same size as the bool in kernels.
+EXPORT_CL typedef cl_uint             cl_bool;
+EXPORT_CL typedef cl_ulong            cl_bitfield;
+EXPORT_CL typedef cl_ulong            cl_properties;
+EXPORT_CL typedef cl_bitfield         cl_device_type;
+EXPORT_CL typedef cl_uint             cl_platform_info;
+EXPORT_CL typedef cl_uint             cl_device_info;
+EXPORT_CL typedef cl_bitfield         cl_device_fp_config;
+EXPORT_CL typedef cl_uint             cl_device_mem_cache_type;
+EXPORT_CL typedef cl_uint             cl_device_local_mem_type;
+EXPORT_CL typedef cl_bitfield         cl_device_exec_capabilities;
 #ifdef CL_VERSION_2_0
-typedef cl_bitfield         cl_device_svm_capabilities;
+EXPORT_CL typedef cl_bitfield         cl_device_svm_capabilities;
 #endif
-typedef cl_bitfield         cl_command_queue_properties;
+EXPORT_CL typedef cl_bitfield         cl_command_queue_properties;
 #ifdef CL_VERSION_1_2
-typedef intptr_t            cl_device_partition_property;
-typedef cl_bitfield         cl_device_affinity_domain;
+EXPORT_CL typedef intptr_t            cl_device_partition_property;
+EXPORT_CL typedef cl_bitfield         cl_device_affinity_domain;
 #endif
 
-typedef intptr_t            cl_context_properties;
-typedef cl_uint             cl_context_info;
+EXPORT_CL typedef intptr_t            cl_context_properties;
+EXPORT_CL typedef cl_uint             cl_context_info;
 #ifdef CL_VERSION_2_0
-typedef cl_properties       cl_queue_properties;
+EXPORT_CL typedef cl_properties       cl_queue_properties;
 #endif
-typedef cl_uint             cl_command_queue_info;
-typedef cl_uint             cl_channel_order;
-typedef cl_uint             cl_channel_type;
-typedef cl_bitfield         cl_mem_flags;
+EXPORT_CL typedef cl_uint             cl_command_queue_info;
+EXPORT_CL typedef cl_uint             cl_channel_order;
+EXPORT_CL typedef cl_uint             cl_channel_type;
+EXPORT_CL typedef cl_bitfield         cl_mem_flags;
 #ifdef CL_VERSION_2_0
-typedef cl_bitfield         cl_svm_mem_flags;
+EXPORT_CL typedef cl_bitfield         cl_svm_mem_flags;
 #endif
-typedef cl_uint             cl_mem_object_type;
-typedef cl_uint             cl_mem_info;
+EXPORT_CL typedef cl_uint             cl_mem_object_type;
+EXPORT_CL typedef cl_uint             cl_mem_info;
 #ifdef CL_VERSION_1_2
-typedef cl_bitfield         cl_mem_migration_flags;
+EXPORT_CL typedef cl_bitfield         cl_mem_migration_flags;
 #endif
-typedef cl_uint             cl_image_info;
+EXPORT_CL typedef cl_uint             cl_image_info;
 #ifdef CL_VERSION_1_1
-typedef cl_uint             cl_buffer_create_type;
+EXPORT_CL typedef cl_uint             cl_buffer_create_type;
 #endif
-typedef cl_uint             cl_addressing_mode;
-typedef cl_uint             cl_filter_mode;
-typedef cl_uint             cl_sampler_info;
-typedef cl_bitfield         cl_map_flags;
+EXPORT_CL typedef cl_uint             cl_addressing_mode;
+EXPORT_CL typedef cl_uint             cl_filter_mode;
+EXPORT_CL typedef cl_uint             cl_sampler_info;
+EXPORT_CL typedef cl_bitfield         cl_map_flags;
 #ifdef CL_VERSION_2_0
-typedef intptr_t            cl_pipe_properties;
-typedef cl_uint             cl_pipe_info;
+EXPORT_CL typedef intptr_t            cl_pipe_properties;
+EXPORT_CL typedef cl_uint             cl_pipe_info;
 #endif
-typedef cl_uint             cl_program_info;
-typedef cl_uint             cl_program_build_info;
+EXPORT_CL typedef cl_uint             cl_program_info;
+EXPORT_CL typedef cl_uint             cl_program_build_info;
 #ifdef CL_VERSION_1_2
-typedef cl_uint             cl_program_binary_type;
+EXPORT_CL typedef cl_uint             cl_program_binary_type;
 #endif
-typedef cl_int              cl_build_status;
-typedef cl_uint             cl_kernel_info;
+EXPORT_CL typedef cl_int              cl_build_status;
+EXPORT_CL typedef cl_uint             cl_kernel_info;
 #ifdef CL_VERSION_1_2
-typedef cl_uint             cl_kernel_arg_info;
-typedef cl_uint             cl_kernel_arg_address_qualifier;
-typedef cl_uint             cl_kernel_arg_access_qualifier;
-typedef cl_bitfield         cl_kernel_arg_type_qualifier;
+EXPORT_CL typedef cl_uint             cl_kernel_arg_info;
+EXPORT_CL typedef cl_uint             cl_kernel_arg_address_qualifier;
+EXPORT_CL typedef cl_uint             cl_kernel_arg_access_qualifier;
+EXPORT_CL typedef cl_bitfield         cl_kernel_arg_type_qualifier;
 #endif
-typedef cl_uint             cl_kernel_work_group_info;
+EXPORT_CL typedef cl_uint             cl_kernel_work_group_info;
 #ifdef CL_VERSION_2_1
-typedef cl_uint             cl_kernel_sub_group_info;
+EXPORT_CL typedef cl_uint             cl_kernel_sub_group_info;
 #endif
-typedef cl_uint             cl_event_info;
-typedef cl_uint             cl_command_type;
-typedef cl_uint             cl_profiling_info;
+EXPORT_CL typedef cl_uint             cl_event_info;
+EXPORT_CL typedef cl_uint             cl_command_type;
+EXPORT_CL typedef cl_uint             cl_profiling_info;
 #ifdef CL_VERSION_2_0
-typedef cl_properties       cl_sampler_properties;
-typedef cl_uint             cl_kernel_exec_info;
+EXPORT_CL typedef cl_properties       cl_sampler_properties;
+EXPORT_CL typedef cl_uint             cl_kernel_exec_info;
 #endif
 #ifdef CL_VERSION_3_0
-typedef cl_bitfield         cl_device_atomic_capabilities;
-typedef cl_bitfield         cl_device_device_enqueue_capabilities;
-typedef cl_uint             cl_khronos_vendor_id;
-typedef cl_properties       cl_mem_properties;
-typedef cl_uint             cl_version;
+EXPORT_CL typedef cl_bitfield         cl_device_atomic_capabilities;
+EXPORT_CL typedef cl_bitfield         cl_device_device_enqueue_capabilities;
+EXPORT_CL typedef cl_uint             cl_khronos_vendor_id;
+EXPORT_CL typedef cl_properties       cl_mem_properties;
+EXPORT_CL typedef cl_uint             cl_version;
 #endif
 
-typedef struct _cl_image_format {
+EXPORT_CL typedef struct _cl_image_format {
     cl_channel_order        image_channel_order;
     cl_channel_type         image_channel_data_type;
 } cl_image_format;
 
 #ifdef CL_VERSION_1_2
 
-typedef struct _cl_image_desc {
+EXPORT_CL typedef struct _cl_image_desc {
     cl_mem_object_type      image_type;
     size_t                  image_width;
     size_t                  image_height;
@@ -172,7 +182,7 @@ typedef struct _cl_image_desc {
 
 #ifdef CL_VERSION_1_1
 
-typedef struct _cl_buffer_region {
+EXPORT_CL typedef struct _cl_buffer_region {
     size_t                  origin;
     size_t                  size;
 } cl_buffer_region;
@@ -183,7 +193,7 @@ typedef struct _cl_buffer_region {
 
 #define CL_NAME_VERSION_MAX_NAME_SIZE 64
 
-typedef struct _cl_name_version {
+EXPORT_CL typedef struct _cl_name_version {
     cl_version              version;
     char                    name[CL_NAME_VERSION_MAX_NAME_SIZE];
 } cl_name_version;
@@ -951,12 +961,12 @@ typedef struct _cl_name_version {
 #if !defined(CL_NO_CORE_PROTOTYPES)
 
 /* Platform API */
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetPlatformIDs(cl_uint          num_entries,
                  cl_platform_id * platforms,
                  cl_uint *        num_platforms) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetPlatformInfo(cl_platform_id   platform,
                   cl_platform_info param_name,
                   size_t           param_value_size,
@@ -964,14 +974,14 @@ clGetPlatformInfo(cl_platform_id   platform,
                   size_t *         param_value_size_ret) CL_API_SUFFIX__VERSION_1_0;
 
 /* Device APIs */
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetDeviceIDs(cl_platform_id   platform,
                cl_device_type   device_type,
                cl_uint          num_entries,
                cl_device_id *   devices,
                cl_uint *        num_devices) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetDeviceInfo(cl_device_id    device,
                 cl_device_info  param_name,
                 size_t          param_value_size,
@@ -980,41 +990,41 @@ clGetDeviceInfo(cl_device_id    device,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clCreateSubDevices(cl_device_id                         in_device,
                    const cl_device_partition_property * properties,
                    cl_uint                              num_devices,
                    cl_device_id *                       out_devices,
                    cl_uint *                            num_devices_ret) CL_API_SUFFIX__VERSION_1_2;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clRetainDevice(cl_device_id device) CL_API_SUFFIX__VERSION_1_2;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clReleaseDevice(cl_device_id device) CL_API_SUFFIX__VERSION_1_2;
 
 #endif
 
 #ifdef CL_VERSION_2_1
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clSetDefaultDeviceCommandQueue(cl_context           context,
                                cl_device_id         device,
                                cl_command_queue     command_queue) CL_API_SUFFIX__VERSION_2_1;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetDeviceAndHostTimer(cl_device_id    device,
                         cl_ulong*       device_timestamp,
                         cl_ulong*       host_timestamp) CL_API_SUFFIX__VERSION_2_1;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetHostTimer(cl_device_id device,
                cl_ulong *   host_timestamp) CL_API_SUFFIX__VERSION_2_1;
 
 #endif
 
 /* Context APIs */
-extern CL_API_ENTRY cl_context CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_context CL_API_CALL
 clCreateContext(const cl_context_properties * properties,
                 cl_uint              num_devices,
                 const cl_device_id * devices,
@@ -1025,7 +1035,7 @@ clCreateContext(const cl_context_properties * properties,
                 void *               user_data,
                 cl_int *             errcode_ret) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_context CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_context CL_API_CALL
 clCreateContextFromType(const cl_context_properties * properties,
                         cl_device_type      device_type,
                         void (CL_CALLBACK * pfn_notify)(const char * errinfo,
@@ -1035,13 +1045,13 @@ clCreateContextFromType(const cl_context_properties * properties,
                         void *              user_data,
                         cl_int *            errcode_ret) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clRetainContext(cl_context context) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clReleaseContext(cl_context context) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetContextInfo(cl_context         context,
                  cl_context_info    param_name,
                  size_t             param_value_size,
@@ -1050,7 +1060,7 @@ clGetContextInfo(cl_context         context,
 
 #ifdef CL_VERSION_3_0
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clSetContextDestructorCallback(cl_context         context,
                                void (CL_CALLBACK* pfn_notify)(cl_context context,
                                                               void* user_data),
@@ -1062,7 +1072,7 @@ clSetContextDestructorCallback(cl_context         context,
 
 #ifdef CL_VERSION_2_0
 
-extern CL_API_ENTRY cl_command_queue CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_command_queue CL_API_CALL
 clCreateCommandQueueWithProperties(cl_context               context,
                                    cl_device_id             device,
                                    const cl_queue_properties *    properties,
@@ -1070,13 +1080,13 @@ clCreateCommandQueueWithProperties(cl_context               context,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clRetainCommandQueue(cl_command_queue command_queue) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clReleaseCommandQueue(cl_command_queue command_queue) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetCommandQueueInfo(cl_command_queue      command_queue,
                       cl_command_queue_info param_name,
                       size_t                param_value_size,
@@ -1084,7 +1094,7 @@ clGetCommandQueueInfo(cl_command_queue      command_queue,
                       size_t *              param_value_size_ret) CL_API_SUFFIX__VERSION_1_0;
 
 /* Memory Object APIs */
-extern CL_API_ENTRY cl_mem CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_mem CL_API_CALL
 clCreateBuffer(cl_context   context,
                cl_mem_flags flags,
                size_t       size,
@@ -1093,7 +1103,7 @@ clCreateBuffer(cl_context   context,
 
 #ifdef CL_VERSION_1_1
 
-extern CL_API_ENTRY cl_mem CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_mem CL_API_CALL
 clCreateSubBuffer(cl_mem                   buffer,
                   cl_mem_flags             flags,
                   cl_buffer_create_type    buffer_create_type,
@@ -1104,7 +1114,7 @@ clCreateSubBuffer(cl_mem                   buffer,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_mem CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_mem CL_API_CALL
 clCreateImage(cl_context              context,
               cl_mem_flags            flags,
               const cl_image_format * image_format,
@@ -1116,7 +1126,7 @@ clCreateImage(cl_context              context,
 
 #ifdef CL_VERSION_2_0
 
-extern CL_API_ENTRY cl_mem CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_mem CL_API_CALL
 clCreatePipe(cl_context                 context,
              cl_mem_flags               flags,
              cl_uint                    pipe_packet_size,
@@ -1128,7 +1138,7 @@ clCreatePipe(cl_context                 context,
 
 #ifdef CL_VERSION_3_0
 
-extern CL_API_ENTRY cl_mem CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_mem CL_API_CALL
 clCreateBufferWithProperties(cl_context                context,
                              const cl_mem_properties * properties,
                              cl_mem_flags              flags,
@@ -1136,7 +1146,7 @@ clCreateBufferWithProperties(cl_context                context,
                              void *                    host_ptr,
                              cl_int *                  errcode_ret) CL_API_SUFFIX__VERSION_3_0;
 
-extern CL_API_ENTRY cl_mem CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_mem CL_API_CALL
 clCreateImageWithProperties(cl_context                context,
                             const cl_mem_properties * properties,
                             cl_mem_flags              flags,
@@ -1147,13 +1157,13 @@ clCreateImageWithProperties(cl_context                context,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clRetainMemObject(cl_mem memobj) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clReleaseMemObject(cl_mem memobj) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetSupportedImageFormats(cl_context           context,
                            cl_mem_flags         flags,
                            cl_mem_object_type   image_type,
@@ -1161,14 +1171,14 @@ clGetSupportedImageFormats(cl_context           context,
                            cl_image_format *    image_formats,
                            cl_uint *            num_image_formats) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetMemObjectInfo(cl_mem           memobj,
                    cl_mem_info      param_name,
                    size_t           param_value_size,
                    void *           param_value,
                    size_t *         param_value_size_ret) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetImageInfo(cl_mem           image,
                cl_image_info    param_name,
                size_t           param_value_size,
@@ -1177,7 +1187,7 @@ clGetImageInfo(cl_mem           image,
 
 #ifdef CL_VERSION_2_0
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetPipeInfo(cl_mem           pipe,
               cl_pipe_info     param_name,
               size_t           param_value_size,
@@ -1188,7 +1198,7 @@ clGetPipeInfo(cl_mem           pipe,
 
 #ifdef CL_VERSION_1_1
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clSetMemObjectDestructorCallback(cl_mem memobj,
                                  void (CL_CALLBACK * pfn_notify)(cl_mem memobj,
                                                                  void * user_data),
@@ -1200,13 +1210,13 @@ clSetMemObjectDestructorCallback(cl_mem memobj,
 
 #ifdef CL_VERSION_2_0
 
-extern CL_API_ENTRY void * CL_API_CALL
+EXPORT CL extern CL_API_ENTRY void * CL_API_CALL
 clSVMAlloc(cl_context       context,
            cl_svm_mem_flags flags,
            size_t           size,
            cl_uint          alignment) CL_API_SUFFIX__VERSION_2_0;
 
-extern CL_API_ENTRY void CL_API_CALL
+EXPORT CL extern CL_API_ENTRY void CL_API_CALL
 clSVMFree(cl_context        context,
           void *            svm_pointer) CL_API_SUFFIX__VERSION_2_0;
 
@@ -1216,20 +1226,20 @@ clSVMFree(cl_context        context,
 
 #ifdef CL_VERSION_2_0
 
-extern CL_API_ENTRY cl_sampler CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_sampler CL_API_CALL
 clCreateSamplerWithProperties(cl_context                     context,
                               const cl_sampler_properties *  sampler_properties,
                               cl_int *                       errcode_ret) CL_API_SUFFIX__VERSION_2_0;
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clRetainSampler(cl_sampler sampler) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clReleaseSampler(cl_sampler sampler) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetSamplerInfo(cl_sampler         sampler,
                  cl_sampler_info    param_name,
                  size_t             param_value_size,
@@ -1237,14 +1247,14 @@ clGetSamplerInfo(cl_sampler         sampler,
                  size_t *           param_value_size_ret) CL_API_SUFFIX__VERSION_1_0;
 
 /* Program Object APIs */
-extern CL_API_ENTRY cl_program CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_program CL_API_CALL
 clCreateProgramWithSource(cl_context        context,
                           cl_uint           count,
                           const char **     strings,
                           const size_t *    lengths,
                           cl_int *          errcode_ret) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_program CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_program CL_API_CALL
 clCreateProgramWithBinary(cl_context                     context,
                           cl_uint                        num_devices,
                           const cl_device_id *           device_list,
@@ -1255,7 +1265,7 @@ clCreateProgramWithBinary(cl_context                     context,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_program CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_program CL_API_CALL
 clCreateProgramWithBuiltInKernels(cl_context            context,
                                   cl_uint               num_devices,
                                   const cl_device_id *  device_list,
@@ -1266,7 +1276,7 @@ clCreateProgramWithBuiltInKernels(cl_context            context,
 
 #ifdef CL_VERSION_2_1
 
-extern CL_API_ENTRY cl_program CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_program CL_API_CALL
 clCreateProgramWithIL(cl_context    context,
                      const void*    il,
                      size_t         length,
@@ -1274,13 +1284,13 @@ clCreateProgramWithIL(cl_context    context,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clRetainProgram(cl_program program) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clReleaseProgram(cl_program program) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clBuildProgram(cl_program           program,
                cl_uint              num_devices,
                const cl_device_id * device_list,
@@ -1291,7 +1301,7 @@ clBuildProgram(cl_program           program,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clCompileProgram(cl_program           program,
                  cl_uint              num_devices,
                  const cl_device_id * device_list,
@@ -1303,7 +1313,7 @@ clCompileProgram(cl_program           program,
                                                   void * user_data),
                  void *               user_data) CL_API_SUFFIX__VERSION_1_2;
 
-extern CL_API_ENTRY cl_program CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_program CL_API_CALL
 clLinkProgram(cl_context           context,
               cl_uint              num_devices,
               const cl_device_id * device_list,
@@ -1319,13 +1329,13 @@ clLinkProgram(cl_context           context,
 
 #ifdef CL_VERSION_2_2
 
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_2_2_DEPRECATED cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_2_2_DEPRECATED cl_int CL_API_CALL
 clSetProgramReleaseCallback(cl_program          program,
                             void (CL_CALLBACK * pfn_notify)(cl_program program,
                                                             void * user_data),
                             void *              user_data) CL_API_SUFFIX__VERSION_2_2_DEPRECATED;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clSetProgramSpecializationConstant(cl_program  program,
                                    cl_uint     spec_id,
                                    size_t      spec_size,
@@ -1335,19 +1345,19 @@ clSetProgramSpecializationConstant(cl_program  program,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clUnloadPlatformCompiler(cl_platform_id platform) CL_API_SUFFIX__VERSION_1_2;
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetProgramInfo(cl_program         program,
                  cl_program_info    param_name,
                  size_t             param_value_size,
                  void *             param_value,
                  size_t *           param_value_size_ret) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetProgramBuildInfo(cl_program            program,
                       cl_device_id          device,
                       cl_program_build_info param_name,
@@ -1356,12 +1366,12 @@ clGetProgramBuildInfo(cl_program            program,
                       size_t *              param_value_size_ret) CL_API_SUFFIX__VERSION_1_0;
 
 /* Kernel Object APIs */
-extern CL_API_ENTRY cl_kernel CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_kernel CL_API_CALL
 clCreateKernel(cl_program      program,
                const char *    kernel_name,
                cl_int *        errcode_ret) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clCreateKernelsInProgram(cl_program     program,
                          cl_uint        num_kernels,
                          cl_kernel *    kernels,
@@ -1369,19 +1379,19 @@ clCreateKernelsInProgram(cl_program     program,
 
 #ifdef CL_VERSION_2_1
 
-extern CL_API_ENTRY cl_kernel CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_kernel CL_API_CALL
 clCloneKernel(cl_kernel     source_kernel,
               cl_int*       errcode_ret) CL_API_SUFFIX__VERSION_2_1;
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clRetainKernel(cl_kernel    kernel) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clReleaseKernel(cl_kernel   kernel) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clSetKernelArg(cl_kernel    kernel,
                cl_uint      arg_index,
                size_t       arg_size,
@@ -1389,12 +1399,12 @@ clSetKernelArg(cl_kernel    kernel,
 
 #ifdef CL_VERSION_2_0
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clSetKernelArgSVMPointer(cl_kernel    kernel,
                          cl_uint      arg_index,
                          const void * arg_value) CL_API_SUFFIX__VERSION_2_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clSetKernelExecInfo(cl_kernel            kernel,
                     cl_kernel_exec_info  param_name,
                     size_t               param_value_size,
@@ -1402,7 +1412,7 @@ clSetKernelExecInfo(cl_kernel            kernel,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetKernelInfo(cl_kernel       kernel,
                 cl_kernel_info  param_name,
                 size_t          param_value_size,
@@ -1411,7 +1421,7 @@ clGetKernelInfo(cl_kernel       kernel,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetKernelArgInfo(cl_kernel       kernel,
                    cl_uint         arg_indx,
                    cl_kernel_arg_info  param_name,
@@ -1421,7 +1431,7 @@ clGetKernelArgInfo(cl_kernel       kernel,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetKernelWorkGroupInfo(cl_kernel                  kernel,
                          cl_device_id               device,
                          cl_kernel_work_group_info  param_name,
@@ -1431,7 +1441,7 @@ clGetKernelWorkGroupInfo(cl_kernel                  kernel,
 
 #ifdef CL_VERSION_2_1
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetKernelSubGroupInfo(cl_kernel                   kernel,
                         cl_device_id                device,
                         cl_kernel_sub_group_info    param_name,
@@ -1444,11 +1454,11 @@ clGetKernelSubGroupInfo(cl_kernel                   kernel,
 #endif
 
 /* Event Object APIs */
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clWaitForEvents(cl_uint             num_events,
                 const cl_event *    event_list) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetEventInfo(cl_event         event,
                cl_event_info    param_name,
                size_t           param_value_size,
@@ -1457,25 +1467,25 @@ clGetEventInfo(cl_event         event,
 
 #ifdef CL_VERSION_1_1
 
-extern CL_API_ENTRY cl_event CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_event CL_API_CALL
 clCreateUserEvent(cl_context    context,
                   cl_int *      errcode_ret) CL_API_SUFFIX__VERSION_1_1;
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clRetainEvent(cl_event event) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clReleaseEvent(cl_event event) CL_API_SUFFIX__VERSION_1_0;
 
 #ifdef CL_VERSION_1_1
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clSetUserEventStatus(cl_event   event,
                      cl_int     execution_status) CL_API_SUFFIX__VERSION_1_1;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clSetEventCallback(cl_event    event,
                    cl_int      command_exec_callback_type,
                    void (CL_CALLBACK * pfn_notify)(cl_event event,
@@ -1486,7 +1496,7 @@ clSetEventCallback(cl_event    event,
 #endif
 
 /* Profiling APIs */
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clGetEventProfilingInfo(cl_event            event,
                         cl_profiling_info   param_name,
                         size_t              param_value_size,
@@ -1494,14 +1504,14 @@ clGetEventProfilingInfo(cl_event            event,
                         size_t *            param_value_size_ret) CL_API_SUFFIX__VERSION_1_0;
 
 /* Flush and Finish APIs */
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clFlush(cl_command_queue command_queue) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clFinish(cl_command_queue command_queue) CL_API_SUFFIX__VERSION_1_0;
 
 /* Enqueued Commands APIs */
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueReadBuffer(cl_command_queue    command_queue,
                     cl_mem              buffer,
                     cl_bool             blocking_read,
@@ -1514,7 +1524,7 @@ clEnqueueReadBuffer(cl_command_queue    command_queue,
 
 #ifdef CL_VERSION_1_1
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueReadBufferRect(cl_command_queue    command_queue,
                         cl_mem              buffer,
                         cl_bool             blocking_read,
@@ -1532,7 +1542,7 @@ clEnqueueReadBufferRect(cl_command_queue    command_queue,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueWriteBuffer(cl_command_queue   command_queue,
                      cl_mem             buffer,
                      cl_bool            blocking_write,
@@ -1545,7 +1555,7 @@ clEnqueueWriteBuffer(cl_command_queue   command_queue,
 
 #ifdef CL_VERSION_1_1
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueWriteBufferRect(cl_command_queue    command_queue,
                          cl_mem              buffer,
                          cl_bool             blocking_write,
@@ -1565,7 +1575,7 @@ clEnqueueWriteBufferRect(cl_command_queue    command_queue,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueFillBuffer(cl_command_queue   command_queue,
                     cl_mem             buffer,
                     const void *       pattern,
@@ -1578,7 +1588,7 @@ clEnqueueFillBuffer(cl_command_queue   command_queue,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueCopyBuffer(cl_command_queue    command_queue,
                     cl_mem              src_buffer,
                     cl_mem              dst_buffer,
@@ -1591,7 +1601,7 @@ clEnqueueCopyBuffer(cl_command_queue    command_queue,
 
 #ifdef CL_VERSION_1_1
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueCopyBufferRect(cl_command_queue    command_queue,
                         cl_mem              src_buffer,
                         cl_mem              dst_buffer,
@@ -1608,7 +1618,7 @@ clEnqueueCopyBufferRect(cl_command_queue    command_queue,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueReadImage(cl_command_queue     command_queue,
                    cl_mem               image,
                    cl_bool              blocking_read,
@@ -1621,7 +1631,7 @@ clEnqueueReadImage(cl_command_queue     command_queue,
                    const cl_event *     event_wait_list,
                    cl_event *           event) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueWriteImage(cl_command_queue    command_queue,
                     cl_mem              image,
                     cl_bool             blocking_write,
@@ -1636,7 +1646,7 @@ clEnqueueWriteImage(cl_command_queue    command_queue,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueFillImage(cl_command_queue   command_queue,
                    cl_mem             image,
                    const void *       fill_color,
@@ -1648,7 +1658,7 @@ clEnqueueFillImage(cl_command_queue   command_queue,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueCopyImage(cl_command_queue     command_queue,
                    cl_mem               src_image,
                    cl_mem               dst_image,
@@ -1659,7 +1669,7 @@ clEnqueueCopyImage(cl_command_queue     command_queue,
                    const cl_event *     event_wait_list,
                    cl_event *           event) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueCopyImageToBuffer(cl_command_queue command_queue,
                            cl_mem           src_image,
                            cl_mem           dst_buffer,
@@ -1670,7 +1680,7 @@ clEnqueueCopyImageToBuffer(cl_command_queue command_queue,
                            const cl_event * event_wait_list,
                            cl_event *       event) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueCopyBufferToImage(cl_command_queue command_queue,
                            cl_mem           src_buffer,
                            cl_mem           dst_image,
@@ -1681,7 +1691,7 @@ clEnqueueCopyBufferToImage(cl_command_queue command_queue,
                            const cl_event * event_wait_list,
                            cl_event *       event) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY void * CL_API_CALL
+EXPORT CL extern CL_API_ENTRY void * CL_API_CALL
 clEnqueueMapBuffer(cl_command_queue command_queue,
                    cl_mem           buffer,
                    cl_bool          blocking_map,
@@ -1693,7 +1703,7 @@ clEnqueueMapBuffer(cl_command_queue command_queue,
                    cl_event *       event,
                    cl_int *         errcode_ret) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY void * CL_API_CALL
+EXPORT CL extern CL_API_ENTRY void * CL_API_CALL
 clEnqueueMapImage(cl_command_queue  command_queue,
                   cl_mem            image,
                   cl_bool           blocking_map,
@@ -1707,7 +1717,7 @@ clEnqueueMapImage(cl_command_queue  command_queue,
                   cl_event *        event,
                   cl_int *          errcode_ret) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueUnmapMemObject(cl_command_queue command_queue,
                         cl_mem           memobj,
                         void *           mapped_ptr,
@@ -1717,7 +1727,7 @@ clEnqueueUnmapMemObject(cl_command_queue command_queue,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueMigrateMemObjects(cl_command_queue       command_queue,
                            cl_uint                num_mem_objects,
                            const cl_mem *         mem_objects,
@@ -1728,7 +1738,7 @@ clEnqueueMigrateMemObjects(cl_command_queue       command_queue,
 
 #endif
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueNDRangeKernel(cl_command_queue command_queue,
                        cl_kernel        kernel,
                        cl_uint          work_dim,
@@ -1739,7 +1749,7 @@ clEnqueueNDRangeKernel(cl_command_queue command_queue,
                        const cl_event * event_wait_list,
                        cl_event *       event) CL_API_SUFFIX__VERSION_1_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueNativeKernel(cl_command_queue  command_queue,
                       void (CL_CALLBACK * user_func)(void *),
                       void *            args,
@@ -1753,13 +1763,13 @@ clEnqueueNativeKernel(cl_command_queue  command_queue,
 
 #ifdef CL_VERSION_1_2
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueMarkerWithWaitList(cl_command_queue  command_queue,
                             cl_uint           num_events_in_wait_list,
                             const cl_event *  event_wait_list,
                             cl_event *        event) CL_API_SUFFIX__VERSION_1_2;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueBarrierWithWaitList(cl_command_queue  command_queue,
                              cl_uint           num_events_in_wait_list,
                              const cl_event *  event_wait_list,
@@ -1769,7 +1779,7 @@ clEnqueueBarrierWithWaitList(cl_command_queue  command_queue,
 
 #ifdef CL_VERSION_2_0
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueSVMFree(cl_command_queue  command_queue,
                  cl_uint           num_svm_pointers,
                  void *            svm_pointers[],
@@ -1782,7 +1792,7 @@ clEnqueueSVMFree(cl_command_queue  command_queue,
                  const cl_event *  event_wait_list,
                  cl_event *        event) CL_API_SUFFIX__VERSION_2_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueSVMMemcpy(cl_command_queue  command_queue,
                    cl_bool           blocking_copy,
                    void *            dst_ptr,
@@ -1792,7 +1802,7 @@ clEnqueueSVMMemcpy(cl_command_queue  command_queue,
                    const cl_event *  event_wait_list,
                    cl_event *        event) CL_API_SUFFIX__VERSION_2_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueSVMMemFill(cl_command_queue  command_queue,
                     void *            svm_ptr,
                     const void *      pattern,
@@ -1802,7 +1812,7 @@ clEnqueueSVMMemFill(cl_command_queue  command_queue,
                     const cl_event *  event_wait_list,
                     cl_event *        event) CL_API_SUFFIX__VERSION_2_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueSVMMap(cl_command_queue  command_queue,
                 cl_bool           blocking_map,
                 cl_map_flags      flags,
@@ -1812,7 +1822,7 @@ clEnqueueSVMMap(cl_command_queue  command_queue,
                 const cl_event *  event_wait_list,
                 cl_event *        event) CL_API_SUFFIX__VERSION_2_0;
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueSVMUnmap(cl_command_queue  command_queue,
                   void *            svm_ptr,
                   cl_uint           num_events_in_wait_list,
@@ -1823,7 +1833,7 @@ clEnqueueSVMUnmap(cl_command_queue  command_queue,
 
 #ifdef CL_VERSION_2_1
 
-extern CL_API_ENTRY cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY cl_int CL_API_CALL
 clEnqueueSVMMigrateMem(cl_command_queue         command_queue,
                        cl_uint                  num_svm_pointers,
                        const void **            svm_pointers,
@@ -1844,7 +1854,7 @@ clEnqueueSVMMigrateMem(cl_command_queue         command_queue,
  * check to make sure the address is not NULL, before using or
  * calling the returned function address.
  */
-extern CL_API_ENTRY void * CL_API_CALL
+EXPORT CL extern CL_API_ENTRY void * CL_API_CALL
 clGetExtensionFunctionAddressForPlatform(cl_platform_id platform,
                                          const char *   func_name) CL_API_SUFFIX__VERSION_1_2;
 
@@ -1869,7 +1879,7 @@ clGetExtensionFunctionAddressForPlatform(cl_platform_id platform,
 #endif /* CL_USE_DEPRECATED_OPENCL_1_0_APIS */
 
 /* Deprecated OpenCL 1.1 APIs */
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_mem CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_mem CL_API_CALL
 clCreateImage2D(cl_context              context,
                 cl_mem_flags            flags,
                 const cl_image_format * image_format,
@@ -1879,7 +1889,7 @@ clCreateImage2D(cl_context              context,
                 void *                  host_ptr,
                 cl_int *                errcode_ret) CL_API_SUFFIX__VERSION_1_1_DEPRECATED;
 
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_mem CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_mem CL_API_CALL
 clCreateImage3D(cl_context              context,
                 cl_mem_flags            flags,
                 const cl_image_format * image_format,
@@ -1891,39 +1901,39 @@ clCreateImage3D(cl_context              context,
                 void *                  host_ptr,
                 cl_int *                errcode_ret) CL_API_SUFFIX__VERSION_1_1_DEPRECATED;
 
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_int CL_API_CALL
 clEnqueueMarker(cl_command_queue    command_queue,
                 cl_event *          event) CL_API_SUFFIX__VERSION_1_1_DEPRECATED;
 
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_int CL_API_CALL
 clEnqueueWaitForEvents(cl_command_queue  command_queue,
                         cl_uint          num_events,
                         const cl_event * event_list) CL_API_SUFFIX__VERSION_1_1_DEPRECATED;
 
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_int CL_API_CALL
 clEnqueueBarrier(cl_command_queue command_queue) CL_API_SUFFIX__VERSION_1_1_DEPRECATED;
 
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED cl_int CL_API_CALL
 clUnloadCompiler(void) CL_API_SUFFIX__VERSION_1_1_DEPRECATED;
 
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED void * CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_1_DEPRECATED void * CL_API_CALL
 clGetExtensionFunctionAddress(const char * func_name) CL_API_SUFFIX__VERSION_1_1_DEPRECATED;
 
 /* Deprecated OpenCL 2.0 APIs */
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_2_DEPRECATED cl_command_queue CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_2_DEPRECATED cl_command_queue CL_API_CALL
 clCreateCommandQueue(cl_context                     context,
                      cl_device_id                   device,
                      cl_command_queue_properties    properties,
                      cl_int *                       errcode_ret) CL_API_SUFFIX__VERSION_1_2_DEPRECATED;
 
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_2_DEPRECATED cl_sampler CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_2_DEPRECATED cl_sampler CL_API_CALL
 clCreateSampler(cl_context          context,
                 cl_bool             normalized_coords,
                 cl_addressing_mode  addressing_mode,
                 cl_filter_mode      filter_mode,
                 cl_int *            errcode_ret) CL_API_SUFFIX__VERSION_1_2_DEPRECATED;
 
-extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_2_DEPRECATED cl_int CL_API_CALL
+EXPORT CL extern CL_API_ENTRY CL_API_PREFIX__VERSION_1_2_DEPRECATED cl_int CL_API_CALL
 clEnqueueTask(cl_command_queue  command_queue,
               cl_kernel         kernel,
               cl_uint           num_events_in_wait_list,

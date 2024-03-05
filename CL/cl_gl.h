@@ -51,7 +51,7 @@ extern "C" {
 #define CL_KHR_GL_SHARING_EXTENSION_NAME \
     "cl_khr_gl_sharing"
 
-typedef cl_uint             cl_gl_context_info;
+EXPORT_CL typedef cl_uint             cl_gl_context_info;
 
 /* Error codes */
 #define CL_INVALID_GL_SHAREGROUP_REFERENCE_KHR              -1000
@@ -67,9 +67,9 @@ typedef cl_uint             cl_gl_context_info;
 #define CL_WGL_HDC_KHR                                      0x200B
 #define CL_CGL_SHAREGROUP_KHR                               0x200C
 
-typedef cl_uint             cl_gl_object_type;
-typedef cl_uint             cl_gl_texture_info;
-typedef cl_uint             cl_gl_platform_info;
+EXPORT_CL typedef cl_uint             cl_gl_object_type;
+EXPORT_CL typedef cl_uint             cl_gl_texture_info;
+EXPORT_CL typedef cl_uint             cl_gl_platform_info;
 
 /* cl_gl_object_type */
 #define CL_GL_OBJECT_BUFFER                                 0x2000
@@ -313,7 +313,7 @@ clCreateFromGLTexture3D(
 #define CL_KHR_GL_EVENT_EXTENSION_NAME \
     "cl_khr_gl_event"
 
-typedef struct __GLsync *   cl_GLsync;
+EXPORT_CL typedef struct __GLsync *   cl_GLsync;
 
 /* cl_command_type */
 #define CL_COMMAND_GL_FENCE_SYNC_OBJECT_KHR                 0x200D

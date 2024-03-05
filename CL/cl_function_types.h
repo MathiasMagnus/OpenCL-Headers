@@ -59,6 +59,16 @@ typedef cl_int CL_API_CALL clGetDeviceInfo_t(
 typedef clGetDeviceInfo_t *
 clGetDeviceInfo_fn CL_API_SUFFIX__VERSION_1_0;
 
+#ifdef BUILD_CL_MODULE
+export using clCreateContext_callback_t = void CL_CALLBACK(
+    const char* errinfo,
+    const void* private_info,
+    size_t cb,
+    void* user_data);
+
+export using clCreateContext_callback_fn = clCreateContext_callback_t*;
+#endif
+
 typedef cl_context CL_API_CALL clCreateContext_t(
     const cl_context_properties* properties,
     cl_uint num_devices,
@@ -232,6 +242,14 @@ typedef cl_int CL_API_CALL clReleaseProgram_t(
 
 typedef clReleaseProgram_t *
 clReleaseProgram_fn CL_API_SUFFIX__VERSION_1_0;
+
+#ifdef BUILD_CL_MODULE
+export using clBuildProgram_callback_t = void CL_CALLBACK(
+    cl_program program,
+    void* user_data);
+
+export using clBuildProgram_callback_fn = clBuildProgram_callback_t*;
+#endif
 
 typedef cl_int CL_API_CALL clBuildProgram_t(
     cl_program program,

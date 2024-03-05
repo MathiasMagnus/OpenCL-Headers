@@ -51,15 +51,15 @@ extern "C" {
 #define CL_KHR_COMMAND_BUFFER_EXTENSION_NAME \
     "cl_khr_command_buffer"
 
-typedef cl_bitfield         cl_device_command_buffer_capabilities_khr;
-typedef struct _cl_command_buffer_khr* cl_command_buffer_khr;
-typedef cl_uint             cl_sync_point_khr;
-typedef cl_uint             cl_command_buffer_info_khr;
-typedef cl_uint             cl_command_buffer_state_khr;
-typedef cl_properties       cl_command_buffer_properties_khr;
-typedef cl_bitfield         cl_command_buffer_flags_khr;
-typedef cl_properties       cl_ndrange_kernel_command_properties_khr;
-typedef struct _cl_mutable_command_khr* cl_mutable_command_khr;
+EXPORT_CL typedef cl_bitfield         cl_device_command_buffer_capabilities_khr;
+EXPORT_CL typedef struct _cl_command_buffer_khr* cl_command_buffer_khr;
+EXPORT_CL typedef cl_uint             cl_sync_point_khr;
+EXPORT_CL typedef cl_uint             cl_command_buffer_info_khr;
+EXPORT_CL typedef cl_uint             cl_command_buffer_state_khr;
+EXPORT_CL typedef cl_properties       cl_command_buffer_properties_khr;
+EXPORT_CL typedef cl_bitfield         cl_command_buffer_flags_khr;
+EXPORT_CL typedef cl_properties       cl_ndrange_kernel_command_properties_khr;
+EXPORT_CL typedef struct _cl_mutable_command_khr* cl_mutable_command_khr;
 
 /* cl_device_info */
 #define CL_DEVICE_COMMAND_BUFFER_CAPABILITIES_KHR           0x12A9
@@ -533,7 +533,7 @@ clGetCommandBufferInfoKHR(
 #define CL_KHR_COMMAND_BUFFER_MULTI_DEVICE_EXTENSION_NAME \
     "cl_khr_command_buffer_multi_device"
 
-typedef cl_bitfield         cl_platform_command_buffer_capabilities_khr;
+EXPORT_CL typedef cl_bitfield         cl_platform_command_buffer_capabilities_khr;
 
 /* cl_platform_info */
 #define CL_PLATFORM_COMMAND_BUFFER_CAPABILITIES_KHR         0x0908
@@ -590,20 +590,20 @@ clRemapCommandBufferKHR(
 #define CL_KHR_COMMAND_BUFFER_MUTABLE_DISPATCH_EXTENSION_NAME \
     "cl_khr_command_buffer_mutable_dispatch"
 
-typedef cl_uint             cl_command_buffer_structure_type_khr;
-typedef cl_bitfield         cl_mutable_dispatch_fields_khr;
-typedef cl_uint             cl_mutable_command_info_khr;
-typedef struct _cl_mutable_dispatch_arg_khr {
+EXPORT_CL typedef cl_uint             cl_command_buffer_structure_type_khr;
+EXPORT_CL typedef cl_bitfield         cl_mutable_dispatch_fields_khr;
+EXPORT_CL typedef cl_uint             cl_mutable_command_info_khr;
+EXPORT_CL typedef struct _cl_mutable_dispatch_arg_khr {
     cl_uint arg_index;
     size_t arg_size;
     const void* arg_value;
 } cl_mutable_dispatch_arg_khr;
-typedef struct _cl_mutable_dispatch_exec_info_khr {
+EXPORT_CL typedef struct _cl_mutable_dispatch_exec_info_khr {
     cl_uint param_name;
     size_t param_value_size;
     const void* param_value;
 } cl_mutable_dispatch_exec_info_khr;
-typedef struct _cl_mutable_dispatch_config_khr {
+EXPORT_CL typedef struct _cl_mutable_dispatch_config_khr {
     cl_command_buffer_structure_type_khr type;
     const void* next;
     cl_mutable_command_khr command;
@@ -618,7 +618,7 @@ typedef struct _cl_mutable_dispatch_config_khr {
     const size_t* global_work_size;
     const size_t* local_work_size;
 } cl_mutable_dispatch_config_khr;
-typedef struct _cl_mutable_base_config_khr {
+EXPORT_CL typedef struct _cl_mutable_base_config_khr {
     cl_command_buffer_structure_type_khr type;
     const void* next;
     cl_uint num_mutable_dispatch;
@@ -895,7 +895,7 @@ clCreateProgramWithILKHR(
 #define CL_KHR_INITIALIZE_MEMORY_EXTENSION_NAME \
     "cl_khr_initialize_memory"
 
-typedef cl_bitfield         cl_context_memory_initialize_khr;
+EXPORT_CL typedef cl_bitfield         cl_context_memory_initialize_khr;
 
 /* cl_context_properties */
 #define CL_CONTEXT_MEMORY_INITIALIZE_KHR                    0x2030
@@ -911,7 +911,7 @@ typedef cl_bitfield         cl_context_memory_initialize_khr;
 #define CL_KHR_TERMINATE_CONTEXT_EXTENSION_NAME \
     "cl_khr_terminate_context"
 
-typedef cl_bitfield         cl_device_terminate_capability_khr;
+EXPORT_CL typedef cl_bitfield         cl_device_terminate_capability_khr;
 
 /* cl_device_info */
 #define CL_DEVICE_TERMINATE_CAPABILITY_KHR                  0x2031
@@ -961,7 +961,7 @@ clTerminateContextKHR(
 #define CL_KHR_CREATE_COMMAND_QUEUE_EXTENSION_NAME \
     "cl_khr_create_command_queue"
 
-typedef cl_properties       cl_queue_properties_khr;
+EXPORT_CL typedef cl_properties       cl_queue_properties_khr;
 
 
 typedef cl_command_queue CL_API_CALL
@@ -1049,7 +1049,7 @@ clCreateCommandQueueWithPropertiesKHR(
 #define CL_EXT_DEVICE_FISSION_EXTENSION_NAME \
     "cl_ext_device_fission"
 
-typedef cl_ulong            cl_device_partition_property_ext;
+EXPORT_CL typedef cl_ulong            cl_device_partition_property_ext;
 
 /* Error codes */
 #define CL_DEVICE_PARTITION_FAILED_EXT                      -1057
@@ -1135,7 +1135,7 @@ clCreateSubDevicesEXT(
 #define CL_EXT_MIGRATE_MEMOBJECT_EXTENSION_NAME \
     "cl_ext_migrate_memobject"
 
-typedef cl_bitfield         cl_mem_migration_flags_ext;
+EXPORT_CL typedef cl_bitfield         cl_mem_migration_flags_ext;
 
 /* cl_mem_migration_flags_ext */
 #define CL_MIGRATE_MEM_OBJECT_HOST_EXT                      (1 << 0)
@@ -1188,8 +1188,8 @@ clEnqueueMigrateMemObjectEXT(
 #define CL_QCOM_EXT_HOST_PTR_EXTENSION_NAME \
     "cl_qcom_ext_host_ptr"
 
-typedef cl_uint             cl_image_pitch_info_qcom;
-typedef struct _cl_mem_ext_host_ptr {
+EXPORT_CL typedef cl_uint             cl_image_pitch_info_qcom;
+EXPORT_CL typedef struct _cl_mem_ext_host_ptr {
     cl_uint allocation_type;
     cl_uint host_cache_policy;
 } cl_mem_ext_host_ptr;
@@ -1259,7 +1259,7 @@ clGetDeviceImageInfoQCOM(
     "cl_qcom_ion_host_ptr"
 
 /* type cl_mem_ext_host_ptr */
-typedef struct _cl_mem_ion_host_ptr {
+EXPORT_CL typedef struct _cl_mem_ion_host_ptr {
     cl_mem_ext_host_ptr ext_host_ptr;
     int ion_filedesc;
     void* ion_hostptr;
@@ -1276,7 +1276,7 @@ typedef struct _cl_mem_ion_host_ptr {
     "cl_qcom_android_native_buffer_host_ptr"
 
 /* type cl_mem_ext_host_ptr */
-typedef struct _cl_mem_android_native_buffer_host_ptr {
+EXPORT_CL typedef struct _cl_mem_android_native_buffer_host_ptr {
     cl_mem_ext_host_ptr ext_host_ptr;
     void* anb_ptr;
 } cl_mem_android_native_buffer_host_ptr;
@@ -1378,7 +1378,7 @@ clEnqueueReleaseGrallocObjectsIMG(
 #define CL_IMG_GENERATE_MIPMAP_EXTENSION_NAME \
     "cl_img_generate_mipmap"
 
-typedef cl_uint             cl_mipmap_filter_mode_img;
+EXPORT_CL typedef cl_uint             cl_mipmap_filter_mode_img;
 
 /* cl_mipmap_filter_mode_img */
 #define CL_MIPMAP_FILTER_ANY_IMG                            0x0
@@ -1441,7 +1441,7 @@ clEnqueueGenerateMipmapIMG(
 
 #if !defined(CL_VERSION_2_1)
 /* defined in CL.h for OpenCL 2.1 and newer */
-typedef cl_uint             cl_kernel_sub_group_info;
+EXPORT_CL typedef cl_uint             cl_kernel_sub_group_info;
 
 #endif /* !defined(CL_VERSION_2_1) */
 
@@ -1499,7 +1499,7 @@ clGetKernelSubGroupInfoKHR(
     "cl_khr_priority_hints"
 
 /* To be used by clGetEventInfo */
-typedef cl_uint             cl_queue_priority_khr;
+EXPORT_CL typedef cl_uint             cl_queue_priority_khr;
 
 /* cl_queue_properties */
 #define CL_QUEUE_PRIORITY_KHR                               0x1096
@@ -1517,7 +1517,7 @@ typedef cl_uint             cl_queue_priority_khr;
     "cl_khr_throttle_hints"
 
 /* To be used by clGetEventInfo */
-typedef cl_uint             cl_queue_throttle_khr;
+EXPORT_CL typedef cl_uint             cl_queue_throttle_khr;
 
 /* cl_queue_properties */
 #define CL_QUEUE_THROTTLE_KHR                               0x1097
@@ -1563,8 +1563,8 @@ typedef cl_uint             cl_queue_throttle_khr;
 
 #define CL_NAME_VERSION_MAX_NAME_SIZE_KHR                   64
 
-typedef cl_uint             cl_version_khr;
-typedef struct _cl_name_version_khr {
+EXPORT_CL typedef cl_uint             cl_version_khr;
+EXPORT_CL typedef struct _cl_name_version_khr {
     cl_version_khr version;
     char name[CL_NAME_VERSION_MAX_NAME_SIZE_KHR];
 } cl_name_version_khr;
@@ -1605,7 +1605,7 @@ typedef struct _cl_name_version_khr {
 #define CL_KHR_PCI_BUS_INFO_EXTENSION_NAME \
     "cl_khr_pci_bus_info"
 
-typedef struct _cl_device_pci_bus_info_khr {
+EXPORT_CL typedef struct _cl_device_pci_bus_info_khr {
     cl_uint pci_domain;
     cl_uint pci_bus;
     cl_uint pci_device;
@@ -1655,8 +1655,8 @@ clGetKernelSuggestedLocalWorkSizeKHR(
 #define CL_KHR_INTEGER_DOT_PRODUCT_EXTENSION_NAME \
     "cl_khr_integer_dot_product"
 
-typedef cl_bitfield         cl_device_integer_dot_product_capabilities_khr;
-typedef struct _cl_device_integer_dot_product_acceleration_properties_khr {
+EXPORT_CL typedef cl_bitfield         cl_device_integer_dot_product_capabilities_khr;
+EXPORT_CL typedef struct _cl_device_integer_dot_product_acceleration_properties_khr {
     cl_bool signed_accelerated;
     cl_bool unsigned_accelerated;
     cl_bool mixed_signedness_accelerated;
@@ -1681,7 +1681,7 @@ typedef struct _cl_device_integer_dot_product_acceleration_properties_khr {
 #define CL_KHR_EXTERNAL_MEMORY_EXTENSION_NAME \
     "cl_khr_external_memory"
 
-typedef cl_uint             cl_external_memory_handle_type_khr;
+EXPORT_CL typedef cl_uint             cl_external_memory_handle_type_khr;
 
 /* cl_platform_info */
 #define CL_PLATFORM_EXTERNAL_MEMORY_IMPORT_HANDLE_TYPES_KHR 0x2044
@@ -1796,8 +1796,8 @@ clEnqueueReleaseExternalMemObjectsKHR(
 #define CL_KHR_EXTERNAL_SEMAPHORE_EXTENSION_NAME \
     "cl_khr_external_semaphore"
 
-typedef struct _cl_semaphore_khr * cl_semaphore_khr;
-typedef cl_uint             cl_external_semaphore_handle_type_khr;
+EXPORT_CL typedef struct _cl_semaphore_khr * cl_semaphore_khr;
+EXPORT_CL typedef cl_uint             cl_external_semaphore_handle_type_khr;
 
 /* cl_platform_info */
 #define CL_PLATFORM_SEMAPHORE_IMPORT_HANDLE_TYPES_KHR       0x2037
@@ -1867,7 +1867,7 @@ clGetSemaphoreHandleForTypeKHR(
 #define CL_KHR_EXTERNAL_SEMAPHORE_SYNC_FD_EXTENSION_NAME \
     "cl_khr_external_semaphore_sync_fd"
 
-typedef cl_properties       cl_semaphore_reimport_properties_khr;
+EXPORT_CL typedef cl_properties       cl_semaphore_reimport_properties_khr;
 
 /* cl_external_semaphore_handle_type_khr */
 #define CL_SEMAPHORE_HANDLE_SYNC_FD_KHR                     0x2058
@@ -2057,7 +2057,7 @@ clRetainSemaphoreKHR(
 #define CL_ARM_IMPORT_MEMORY_EXTENSION_NAME \
     "cl_arm_import_memory"
 
-typedef intptr_t            cl_import_properties_arm;
+EXPORT_CL typedef intptr_t            cl_import_properties_arm;
 
 /* cl_import_properties_arm */
 #define CL_IMPORT_TYPE_ARM                                  0x40B2
@@ -2103,9 +2103,9 @@ clImportMemoryARM(
 #define CL_ARM_SHARED_VIRTUAL_MEMORY_EXTENSION_NAME \
     "cl_arm_shared_virtual_memory"
 
-typedef cl_bitfield         cl_svm_mem_flags_arm;
-typedef cl_uint             cl_kernel_exec_info_arm;
-typedef cl_bitfield         cl_device_svm_capabilities_arm;
+EXPORT_CL typedef cl_bitfield         cl_svm_mem_flags_arm;
+EXPORT_CL typedef cl_uint             cl_kernel_exec_info_arm;
+EXPORT_CL typedef cl_bitfield         cl_device_svm_capabilities_arm;
 
 /* cl_device_info */
 #define CL_DEVICE_SVM_CAPABILITIES_ARM                      0x40B6
@@ -2355,7 +2355,7 @@ clSetKernelExecInfoARM(
     "cl_arm_scheduling_controls"
 
 /* Types */
-typedef cl_bitfield         cl_device_scheduling_controls_capabilities_arm;
+EXPORT_CL typedef cl_bitfield         cl_device_scheduling_controls_capabilities_arm;
 
 /* cl_device_scheduling_controls_capabilities_arm */
 #define CL_DEVICE_SCHEDULING_KERNEL_BATCHING_ARM            (1 << 0)
@@ -2474,9 +2474,9 @@ typedef cl_bitfield         cl_device_feature_capabilities_intel;
 #define CL_INTEL_ACCELERATOR_EXTENSION_NAME \
     "cl_intel_accelerator"
 
-typedef struct _cl_accelerator_intel* cl_accelerator_intel;
-typedef cl_uint             cl_accelerator_type_intel;
-typedef cl_uint             cl_accelerator_info_intel;
+EXPORT_CL typedef struct _cl_accelerator_intel* cl_accelerator_intel;
+EXPORT_CL typedef cl_uint             cl_accelerator_type_intel;
+EXPORT_CL typedef cl_uint             cl_accelerator_info_intel;
 
 /* cl_accelerator_info_intel */
 #define CL_ACCELERATOR_DESCRIPTOR_INTEL                     0x4090
@@ -2562,7 +2562,7 @@ clReleaseAcceleratorINTEL(
 #define CL_INTEL_MOTION_ESTIMATION_EXTENSION_NAME \
     "cl_intel_motion_estimation"
 
-typedef struct _cl_motion_estimation_desc_intel {
+EXPORT_CL typedef struct _cl_motion_estimation_desc_intel {
     cl_uint mb_block_type;
     cl_uint subpixel_mode;
     cl_uint sad_adjust_mode;
@@ -2704,7 +2704,7 @@ typedef struct _cl_motion_estimation_desc_intel {
 #define CL_INTEL_DRIVER_DIAGNOSTICS_EXTENSION_NAME \
     "cl_intel_driver_diagnostics"
 
-typedef cl_uint             cl_diagnostics_verbose_level;
+EXPORT_CL typedef cl_uint             cl_diagnostics_verbose_level;
 
 /* cl_context_properties */
 #define CL_CONTEXT_SHOW_DIAGNOSTICS_INTEL                   0x4106
@@ -2895,12 +2895,12 @@ typedef cl_uint             cl_diagnostics_verbose_level;
 #define CL_INTEL_UNIFIED_SHARED_MEMORY_EXTENSION_NAME \
     "cl_intel_unified_shared_memory"
 
-typedef cl_bitfield         cl_device_unified_shared_memory_capabilities_intel;
-typedef cl_properties       cl_mem_properties_intel;
-typedef cl_bitfield         cl_mem_alloc_flags_intel;
-typedef cl_uint             cl_mem_info_intel;
-typedef cl_uint             cl_unified_shared_memory_type_intel;
-typedef cl_uint             cl_mem_advice_intel;
+EXPORT_CL typedef cl_bitfield         cl_device_unified_shared_memory_capabilities_intel;
+EXPORT_CL typedef cl_properties       cl_mem_properties_intel;
+EXPORT_CL typedef cl_bitfield         cl_mem_alloc_flags_intel;
+EXPORT_CL typedef cl_uint             cl_mem_info_intel;
+EXPORT_CL typedef cl_uint             cl_unified_shared_memory_type_intel;
+EXPORT_CL typedef cl_uint             cl_mem_advice_intel;
 
 /* cl_device_info */
 #define CL_DEVICE_HOST_MEM_CAPABILITIES_INTEL               0x4190
@@ -3358,11 +3358,11 @@ clEnqueueWriteHostPipeINTEL(
 #define CL_INTEL_COMMAND_QUEUE_FAMILIES_EXTENSION_NAME \
     "cl_intel_command_queue_families"
 
-typedef cl_bitfield         cl_command_queue_capabilities_intel;
+EXPORT_CL typedef cl_bitfield         cl_command_queue_capabilities_intel;
 
 #define CL_QUEUE_FAMILY_MAX_NAME_SIZE_INTEL                 64
 
-typedef struct _cl_queue_family_properties_intel {
+EXPORT_CL typedef struct _cl_queue_family_properties_intel {
     cl_command_queue_properties properties;
     cl_command_queue_capabilities_intel capabilities;
     cl_uint count;
@@ -3422,7 +3422,7 @@ typedef struct _cl_queue_family_properties_intel {
     "cl_ext_image_requirements_info"
 
 /* Types */
-typedef cl_uint             cl_image_requirements_info_ext;
+EXPORT_CL typedef cl_uint             cl_image_requirements_info_ext;
 
 /* cl_image_requirements_info_ext */
 #define CL_IMAGE_REQUIREMENTS_BASE_ADDRESS_ALIGNMENT_EXT    0x1292
@@ -3489,7 +3489,7 @@ clGetImageRequirementsInfoEXT(
 #define CL_LOADER_INFO_EXTENSION_NAME \
     "cl_loader_info"
 
-typedef cl_uint             cl_icdl_info;
+EXPORT_CL typedef cl_uint             cl_icdl_info;
 
 /* cl_icdl_info */
 #define CL_ICDL_OCL_VERSION                                 1
@@ -3539,7 +3539,7 @@ clGetICDLoaderInfoOCLICD(
 #define CL_EXT_FLOAT_ATOMICS_EXTENSION_NAME \
     "cl_ext_float_atomics"
 
-typedef cl_bitfield         cl_device_fp_atomic_capabilities_ext;
+EXPORT_CL typedef cl_bitfield         cl_device_fp_atomic_capabilities_ext;
 
 /* cl_device_fp_atomic_capabilities_ext */
 #define CL_DEVICE_GLOBAL_FP_ATOMIC_LOAD_STORE_EXT           (1 << 0)
