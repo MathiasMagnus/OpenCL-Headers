@@ -2057,7 +2057,7 @@ clRetainSemaphoreKHR(
 #define CL_ARM_IMPORT_MEMORY_EXTENSION_NAME \
     "cl_arm_import_memory"
 
-EXPORT_CL typedef intptr_t            cl_import_properties_arm;
+EXPORT_CL typedef cl_long             cl_import_properties_arm;
 
 /* cl_import_properties_arm */
 #define CL_IMPORT_TYPE_ARM                                  0x40B2

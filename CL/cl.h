@@ -61,11 +61,11 @@ EXPORT_CL typedef cl_bitfield         cl_device_svm_capabilities;
 #endif
 EXPORT_CL typedef cl_bitfield         cl_command_queue_properties;
 #ifdef CL_VERSION_1_2
-EXPORT_CL typedef intptr_t            cl_device_partition_property;
+EXPORT_CL typedef cl_long             cl_device_partition_property;
 EXPORT_CL typedef cl_bitfield         cl_device_affinity_domain;
 #endif
 
-EXPORT_CL typedef intptr_t            cl_context_properties;
+EXPORT_CL typedef cl_long             cl_context_properties;
 EXPORT_CL typedef cl_uint             cl_context_info;
 #ifdef CL_VERSION_2_0
 EXPORT_CL typedef cl_properties       cl_queue_properties;
@@ -91,7 +91,7 @@ EXPORT_CL typedef cl_uint             cl_filter_mode;
 EXPORT_CL typedef cl_uint             cl_sampler_info;
 EXPORT_CL typedef cl_bitfield         cl_map_flags;
 #ifdef CL_VERSION_2_0
-EXPORT_CL typedef intptr_t            cl_pipe_properties;
+EXPORT_CL typedef cl_long             cl_pipe_properties;
 EXPORT_CL typedef cl_uint             cl_pipe_info;
 #endif
 EXPORT_CL typedef cl_uint             cl_program_info;
