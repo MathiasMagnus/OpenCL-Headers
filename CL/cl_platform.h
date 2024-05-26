@@ -481,7 +481,9 @@ EXPORT_CL typedef unsigned int cl_GLenum;
 
 #if defined( __MMX__ )
     #ifndef BUILD_CL_MODULE
-        #include <mmintrin.h>
+        #ifndef BUILD_CL_MODULE
+            #include <mmintrin.h>
+        #endif
     #endif
     #if defined( __GNUC__ )
         EXPORT_CL typedef cl_uchar    __cl_uchar8     __attribute__((vector_size(8)));
