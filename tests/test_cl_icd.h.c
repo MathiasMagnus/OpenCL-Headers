@@ -14,6 +14,13 @@
 // limitations under the License.
 //
 
+#ifdef USE_CL_MODULE
+
+import module cl.h;
+import std;
+
+#else
+
 #include <stdio.h>
 
 #define CL_USE_DEPRECATED_OPENCL_1_0_APIS
@@ -23,6 +30,8 @@
 #define CL_USE_DEPRECATED_OPENCL_2_1_APIS
 #define CL_USE_DEPRECATED_OPENCL_2_2_APIS
 #include "CL/cl_icd.h"
+
+#endif
 
 int main( void )
 {

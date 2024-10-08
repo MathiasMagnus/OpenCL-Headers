@@ -14,9 +14,18 @@
 // limitations under the License.
 //
 
+#ifdef USE_CL_MODULE
+
+import module cl.h;
+import std;
+
+#else
+
 #include <stdio.h>
 
 #include "CL/cl_egl.h"
+
+#endif
 
 int main( void )
 {

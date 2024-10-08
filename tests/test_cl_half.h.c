@@ -14,10 +14,19 @@
 // limitations under the License.
 //
 
+#ifdef USE_CL_MODULE
+
+import module cl.h;
+import std;
+
+#else
+
 #include <math.h>
 #include <stdio.h>
 
 #include "CL/cl_half.h"
+
+#endif
 
 union FI {
   float f;

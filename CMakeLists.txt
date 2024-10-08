@@ -14,14 +14,41 @@ project(OpenCLHeaders
 
 option(OPENCL_HEADERS_BUILD_TESTING "Enable support for OpenCL C headers testing." OFF)
 option(OPENCL_HEADERS_BUILD_CXX_TESTS "Enable support for OpenCL C headers testing in C++ mode." ON)
+option(OPENCL_HEADERS_USE_MODULES "Enable support for OpenCL C headers module" OFF)
 
-set (CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(JoinPaths)
 
 include(GNUInstallDirs)
 
 add_library(Headers INTERFACE)
 add_library(OpenCL::Headers ALIAS Headers)
+
+target_sources(Headers
+  INTERFACE
+    FILE_SET clc11_headers
+    TYPE HEADERS
+    FILES
+      CL/cl_d3d10.h
+      CL/cl_d3d11.h
+      CL/cl_dx9_media_sharing_intel.h
+      CL/cl_dx9_media_sharing.h
+      CL/cl_egl.h
+      CL/cl_ext_intel.h
+      CL/cl_ext.h
+      CL/cl_function_types.h
+      CL/cl_gl_ext.h
+      CL/cl_gl.h
+      CL/cl_half.h
+      CL/cl_icd.h
+      CL/cl_layer.h
+      CL/cl_platform.h
+      CL/cl_va_api_media_sharing_intel.h
+      CL/cl_version.h
+      CL/cl.h
+      CL/macros.h
+      CL/opencl.h
+)
 
 if(CMAKE_SYSTEM_NAME MATCHES Darwin)
   execute_process(
@@ -34,7 +61,7 @@ if(CMAKE_SYSTEM_NAME MATCHES Darwin)
       $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
   )
   install(CODE "
-    file(MAKE_DIRECTORY  ${CMAKE_INSTALL_FULL_INCLUDEDIR}/CL)
+    file(MAKE_DIRECTORY ${CMAKE_INSTALL_FULL_INCLUDEDIR}/CL)
     execute_process(
       COMMAND ln -snf CL ${CMAKE_INSTALL_FULL_INCLUDEDIR}/OpenCL
     )"
@@ -47,13 +74,37 @@ else()
   )
 endif()
 
+if(OPENCL_HEADERS_USE_MODULES)
+  enable_language(CXX)
+
+  add_library(OpenCLHeadersModule OBJECT)
+  add_library(OpenCL::HeadersModule ALIAS OpenCLHeadersModule)
+
+  target_sources(OpenCLHeadersModule
+    PRIVATE
+      FILE_SET clc11_modules
+      TYPE CXX_MODULES
+      FILES CL/opencl.h.ixx
+  )
+  target_compile_features(OpenCLHeadersModule
+    PRIVATE cxx_std_23
+  )
+  target_link_libraries(OpenCLHeadersModule
+    PRIVATE OpenCL::Headers
+  )
+  set_target_properties(OpenCLHeadersModule
+    PROPERTIES
+      CXX_MODULE_STD ON
+  )
+endif()
+
 install(
-  TARGETS Headers
+  TARGETS Headers OpenCLHeadersModule
   EXPORT OpenCLHeadersTargets
-)
-install(
-  DIRECTORY CL
-  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+  FILE_SET clc11_headers
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+  FILE_SET clc11_modules
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
 
 export(

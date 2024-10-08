@@ -14,10 +14,19 @@
 // limitations under the License.
 //
 
+#ifdef USE_CL_MODULE
+
+import module cl.h;
+import std;
+
+#else
+
 #include <stdio.h>
 
 #if defined(_WIN32)
 #include "CL/cl_d3d10.h"
+#endif
+
 #endif
 
 int main( void )

@@ -14,6 +14,13 @@
 // limitations under the License.
 //
 
+#ifdef USE_CL_MODULE
+
+import module cl.h;
+import std;
+
+#else
+
 /*
 Some versions of inttypes.h required defining the macro __STDC_FORMAT_MACROS to
 use the format macros for C++ compiles, but not all.  To improve robustness we
@@ -28,6 +35,8 @@ will use inttypes.h for C compiles and cinttypes for C++ compiles.
 #include <stdio.h>
 
 #include "CL/cl.h"
+
+#endif
 
 int test_char()
 {
