@@ -81,10 +81,12 @@ if(OPENCL_HEADERS_USE_MODULES)
   add_library(OpenCL::HeadersModule ALIAS OpenCLHeadersModule)
 
   target_sources(OpenCLHeadersModule
-    PRIVATE
+    PUBLIC
       FILE_SET clc11_modules
       TYPE CXX_MODULES
-      FILES CL/opencl.h.ixx
+      FILES
+        $<BUILD_INTERFACE:CL/opencl.h.ixx>
+        $<INSTALL_INTERFACE:$<INSTALL_PREFIX>/${CMAKE_INSTALL_INCLUDEDIR}/CL/opencl.h.ixx>
   )
   target_compile_features(OpenCLHeadersModule
     PRIVATE cxx_std_23
