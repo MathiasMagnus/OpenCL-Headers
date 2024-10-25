@@ -523,9 +523,7 @@ EXPORT_CL typedef unsigned int cl_GLenum;
             #include <intrin.h>
         #endif
     #else
-        #ifndef BUILD_CL_MODULE
-            #include <immintrin.h>
-        #endif
+        #include <immintrin.h>
     #endif
     #if defined( __GNUC__ )
         EXPORT_CL typedef cl_float    __cl_float8     __attribute__((vector_size(32)));
