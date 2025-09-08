@@ -26,7 +26,7 @@ add_library(OpenCL::Headers ALIAS Headers)
 
 target_sources(Headers
   INTERFACE
-    FILE_SET clc11_headers
+    FILE_SET cl_headers
     TYPE HEADERS
     FILES
       CL/cl_d3d10.h
@@ -77,35 +77,35 @@ endif()
 if(OPENCL_HEADERS_USE_MODULES)
   enable_language(CXX)
 
-  add_library(OpenCLHeadersModule OBJECT)
-  add_library(OpenCL::HeadersModule ALIAS OpenCLHeadersModule)
+  add_library(Module OBJECT)
+  add_library(OpenCL::Module ALIAS Module)
 
-  target_sources(OpenCLHeadersModule
+  target_sources(Module
     PUBLIC
-      FILE_SET clc11_modules
+      FILE_SET cl_module
       TYPE CXX_MODULES
       FILES
         $<BUILD_INTERFACE:CL/opencl.h.ixx>
         $<INSTALL_INTERFACE:$<INSTALL_PREFIX>/${CMAKE_INSTALL_INCLUDEDIR}/CL/opencl.h.ixx>
   )
-  target_compile_features(OpenCLHeadersModule
+  target_compile_features(Module
     PRIVATE cxx_std_23
   )
-  target_link_libraries(OpenCLHeadersModule
+  target_link_libraries(Module
     PRIVATE OpenCL::Headers
   )
-  set_target_properties(OpenCLHeadersModule
+  set_target_properties(Module
     PROPERTIES
       CXX_MODULE_STD ON
   )
 endif()
 
 install(
-  TARGETS Headers OpenCLHeadersModule
+  TARGETS Headers Module
   EXPORT OpenCLHeadersTargets
-  FILE_SET clc11_headers
+  FILE_SET cl_headers
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
-  FILE_SET clc11_modules
+  FILE_SET cl_module
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
 
